@@ -27,9 +27,14 @@ export function MatchListPage() {
     <PageLayout
       title="Your matches"
       action={
-        <ButtonLink to="/teams" variant="ghost" className="-mr-2">
-          Teams
-        </ButtonLink>
+        <nav className="-mr-3 flex">
+          <ButtonLink to="/history" variant="ghost" className="px-3">
+            Results
+          </ButtonLink>
+          <ButtonLink to="/teams" variant="ghost" className="px-3">
+            Teams
+          </ButtonLink>
+        </nav>
       }
     >
       <ButtonLink to="/new" block className="mb-6">

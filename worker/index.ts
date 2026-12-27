@@ -3,6 +3,7 @@ import { bodyLimit } from 'hono/body-limit'
 import { type App, currentUser, devLoginAllowed } from './lib/auth'
 import { BadInput } from './lib/input'
 import { authRoutes } from './routes/auth'
+import { historyRoutes } from './routes/history'
 import { matchRoutes } from './routes/matches'
 import { teamRoutes } from './routes/teams'
 
@@ -32,5 +33,6 @@ app.get('/session', async (c) =>
 app.route('/auth', authRoutes)
 app.route('/teams', teamRoutes)
 app.route('/matches', matchRoutes)
+app.route('/history', historyRoutes)
 
 export default app

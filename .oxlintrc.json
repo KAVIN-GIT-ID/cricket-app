@@ -1,12 +1,5 @@
 {
-  "plugins": [
-    "typescript",
-    "react",
-    "jsx-a11y",
-    "import",
-    "oxc",
-    "unicorn"
-  ],
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "oxc", "unicorn"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"
@@ -28,9 +21,5 @@
       }
     ]
   },
-  "ignorePatterns": [
-    "dist",
-    "drizzle",
-    "worker-configuration.d.ts"
-  ]
+  "ignorePatterns": ["dist", "drizzle", "worker-configuration.d.ts"]
 }

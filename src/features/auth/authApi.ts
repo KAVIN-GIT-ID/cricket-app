@@ -10,7 +10,7 @@ export const authApi = baseApi.injectEndpoints({
     }),
     signIn: b.mutation<User, { provider: 'google'; credential: string } | { provider: 'dev' }>({
       query: ({ provider, ...body }) => ({ url: `/auth/${provider}`, method: 'POST', body }),
-      invalidatesTags: ['Session', 'Teams', 'Matches'],
+      invalidatesTags: ['Session', 'Teams', 'Matches', 'History'],
     }),
     signOut: b.mutation<unknown, void>({
       query: () => ({ url: '/auth/logout', method: 'POST', body: {} }),

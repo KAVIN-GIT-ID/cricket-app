@@ -50,6 +50,20 @@ export type MatchSummary = {
   text: string
 }
 
+/** A finished match copied from another app. Only the result is known, not each ball. */
+export type PastMatch = {
+  playedOn: string
+  stage: string
+  format: string
+  ground: string
+  tournament: string
+  finished: boolean
+  sides: [{ name: string; score: string }, { name: string; score: string }]
+  result: string
+}
+
+export type ImportFile = { source: string; team: { name: string; players: { name: string }[] }; matches: PastMatch[] }
+
 export type SyncRequest = {
   /** What the device believes the server holds. */
   expected: Head

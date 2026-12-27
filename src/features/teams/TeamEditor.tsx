@@ -7,7 +7,7 @@ import { errorMessage } from '../../services/baseApi'
 import type { Team } from '../../services/http'
 import { useDeleteTeamMutation, useSaveTeamMutation } from './teamsApi'
 
-const MAX_PLAYERS = 25
+const MAX_PLAYERS = 40
 const row = (name = '', id?: string) => ({ key: id ?? crypto.randomUUID(), id, name })
 
 export function TeamEditor({ team, onClose }: { team?: Team; onClose: () => void }) {

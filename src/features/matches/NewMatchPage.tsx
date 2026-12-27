@@ -5,6 +5,7 @@ import { ErrorText } from '../../components/feedback'
 import { CheckField, ChoiceField, TextField } from '../../components/fields'
 import { PageLayout } from '../../components/PageLayout'
 import { errorMessage } from '../../services/baseApi'
+import type { Team } from '../../services/http'
 import { useTeamsQuery } from '../teams/teamsApi'
 import { useCreateMatchMutation } from './matchesApi'
 import { SidePicker } from './SidePicker'
@@ -14,7 +15,8 @@ export function NewMatchPage() {
   const { data: teams, error } = useTeamsQuery()
   const [create, creating] = useCreateMatchMutation()
   const [chosen, setChosen] = useState<[string | null, string | null]>([null, null])
-  const [resting, setResting] = useState<Set<string>>(new Set())
+  /** Playing players by team id. Until changed, the first eleven of the squad. */
+  const [lineups, setLineups] = useState<Record<string, string[]>>({})
   const [overs, setOvers] = useState('20')
   const [toss, setToss] = useState<'0' | '1' | null>(null)
   const [choice, setChoice] = useState<'bat' | 'bowl' | null>(null)
@@ -23,6 +25,7 @@ export function NewMatchPage() {
   // With exactly two teams there is only one possible match, so fill it in.
   const picked = chosen.map((id, n) => id ?? (teams?.length === 2 ? teams[n].id : '')) as [string, string]
   const [a, b] = picked.map((id) => teams?.find((t) => t.id === id))
+  const playing = (t: Team | undefined) => (t ? (lineups[t.id] ?? t.players.slice(0, 11).map((p) => p.id)) : [])
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -32,17 +35,9 @@ export function NewMatchPage() {
       overs: Number(overs),
       freeHit,
       battingFirst: choice === 'bat' ? winner : winner === 0 ? 1 : 0,
-      sides: [a, b].map((t) => ({
-        teamId: t.id,
-        players: t.players.filter((p) => !resting.has(p.id)).map((p) => p.id),
-      })),
+      sides: [a, b].map((t) => ({ teamId: t.id, players: playing(t) })),
     })
     if (data) void navigate(`/m/${data.id}/score`, { replace: true })
-  }
-  const toggle = (id: string) => {
-    const next = new Set(resting)
-    if (!next.delete(id)) next.add(id)
-    setResting(next)
   }
 
   if (teams && teams.length < 2)
@@ -61,10 +56,10 @@ export function NewMatchPage() {
             key={n}
             label={n === 0 ? 'First team' : 'Second team'}
             teams={teams}
-            teamId={picked[n]}
-            takenId={picked[1 - n]}
-            resting={resting}
-            onToggle={toggle}
+            team={[a, b][n]}
+            takenId={[a, b][1 - n]?.id}
+            playing={playing([a, b][n])}
+            onPlaying={(ids) => setLineups({ ...lineups, [picked[n]]: ids })}
             onTeam={(id) => {
               setChosen(n === 0 ? [id, picked[1]] : [picked[0], id])
               setToss(null)
@@ -111,7 +106,11 @@ export function NewMatchPage() {
           onChange={(e) => setFreeHit(e.target.checked)}
         />
         <ErrorText>{errorMessage(error ?? creating.error)}</ErrorText>
-        <Button type="submit" block disabled={!a || !b || !toss || !choice || creating.isLoading}>
+        <Button
+          type="submit"
+          block
+          disabled={playing(a).length < 2 || playing(b).length < 2 || !toss || !choice || creating.isLoading}
+        >
           {creating.isLoading ? 'Creating…' : 'Start match'}
         </Button>
       </form>

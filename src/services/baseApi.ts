@@ -29,7 +29,7 @@ const baseQuery: BaseQueryFn<QueryArgs, unknown, QueryError, Extra> = async (arg
 /** Each feature adds its own endpoints with `injectEndpoints`. */
 export const baseApi = createApi({
   baseQuery,
-  tagTypes: ['Session', 'Teams', 'Matches'],
+  tagTypes: ['Session', 'Teams', 'Matches', 'History'],
   endpoints: () => ({}),
 })
 

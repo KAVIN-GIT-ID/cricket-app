@@ -5,8 +5,8 @@ import { type App, requireUser } from '../lib/auth'
 import { bad, text } from '../lib/input'
 import { players, teams } from '../schema'
 
-const MAX_TEAMS = 50
-const MAX_PLAYERS = 25
+export const MAX_TEAMS = 50
+export const MAX_PLAYERS = 40
 
 export const teamRoutes = new Hono<App>()
 

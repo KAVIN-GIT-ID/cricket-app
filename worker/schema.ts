@@ -1,5 +1,5 @@
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
-import type { EventBody, MatchSetup, MatchSummary } from '../shared/types'
+import type { EventBody, MatchSetup, MatchSummary, PastMatch } from '../shared/types'
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
@@ -77,4 +77,20 @@ export const events = sqliteTable(
     createdAt: integer('created_at').notNull(),
   },
   (t) => [primaryKey({ columns: [t.matchId, t.seq] })],
+)
+
+/** Results copied from another app, without ball-by-ball detail. */
+export const pastMatches = sqliteTable(
+  'past_matches',
+  {
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    teamName: text('team_name').notNull(),
+    /** Same match, same key, so importing twice updates instead of duplicating. */
+    key: text('key').notNull(),
+    playedOn: text('played_on').notNull(),
+    data: text('data', { mode: 'json' }).$type<PastMatch>().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.ownerId, t.key] })],
 )
