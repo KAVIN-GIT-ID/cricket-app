@@ -34,6 +34,7 @@ export function NewMatchPage() {
     const { data } = await create({
       overs: Number(overs),
       freeHit,
+      tossWonBy: winner,
       battingFirst: choice === 'bat' ? winner : winner === 0 ? 1 : 0,
       sides: [a, b].map((t) => ({ teamId: t.id, players: playing(t) })),
     })
@@ -42,14 +43,14 @@ export function NewMatchPage() {
 
   if (teams && teams.length < 2)
     return (
-      <PageLayout title="New match" back="/">
+      <PageLayout title="New match" back="/matches">
         <p className="mb-4">You need two teams to start a match. You have {teams.length || 'none'} so far.</p>
         <ButtonLink to="/teams">Add teams</ButtonLink>
       </PageLayout>
     )
 
   return (
-    <PageLayout title="New match" back="/">
+    <PageLayout title="New match" back="/matches">
       <form onSubmit={submit}>
         {([0, 1] as const).map((n) => (
           <SidePicker

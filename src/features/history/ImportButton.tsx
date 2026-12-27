@@ -4,7 +4,7 @@ import type { ImportFile } from '../../../shared/types'
 import { Button } from '../../components/Button'
 import { ErrorText } from '../../components/feedback'
 import { errorMessage } from '../../services/baseApi'
-import { useImportHistoryMutation } from './historyApi'
+import { useImportHistoryMutation } from '../dashboard/dashboardApi'
 
 export function ImportButton() {
   const input = useRef<HTMLInputElement>(null)

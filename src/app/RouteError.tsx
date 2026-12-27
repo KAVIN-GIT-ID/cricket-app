@@ -5,7 +5,7 @@ import { PageLayout } from '../components/PageLayout'
 export const NotFound = () => (
   <PageLayout title="Page not found">
     <p className="mb-4">This link may be old or mistyped.</p>
-    <ButtonLink to="/">Go to your matches</ButtonLink>
+    <ButtonLink to="/">Go to the team page</ButtonLink>
   </PageLayout>
 )
 

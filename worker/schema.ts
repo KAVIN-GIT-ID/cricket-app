@@ -1,9 +1,12 @@
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import type { MatchStats, StatsSnapshot } from '../shared/stats'
 import type { EventBody, MatchSetup, MatchSummary, PastMatch } from '../shared/types'
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
-  googleSub: text('google_sub').notNull().unique(),
+  /** How they signed in: a Google account id, 'code:<hash>' for a team code, or 'dev'. */
+  subject: text('google_sub').notNull().unique(),
+  email: text('email').notNull().default(''),
   name: text('name').notNull(),
   createdAt: integer('created_at').notNull(),
 })
@@ -59,6 +62,8 @@ export const matches = sqliteTable(
     summary: text('summary', { mode: 'json' }).$type<MatchSummary>().notNull(),
     eventCount: integer('event_count').notNull().default(0),
     lastEid: text('last_eid'),
+    /** Filled in when the match finishes. */
+    stats: text('stats', { mode: 'json' }).$type<MatchStats>(),
     createdAt: integer('created_at').notNull(),
   },
   (t) => [index('matches_owner').on(t.ownerId, t.createdAt)],
@@ -92,5 +97,14 @@ export const pastMatches = sqliteTable(
     playedOn: text('played_on').notNull(),
     data: text('data', { mode: 'json' }).$type<PastMatch>().notNull(),
   },
-  (t) => [primaryKey({ columns: [t.ownerId, t.key] })],
+  (t) => [primaryKey({ columns: [t.key] })],
 )
+
+/** One row: which team this app belongs to, and its statistics from before the app was used. */
+export const teamStats = sqliteTable('team_stats', {
+  id: text('id').primaryKey(),
+  teamId: text('team_id')
+    .notNull()
+    .references(() => teams.id, { onDelete: 'cascade' }),
+  snapshot: text('snapshot', { mode: 'json' }).$type<StatsSnapshot>(),
+})

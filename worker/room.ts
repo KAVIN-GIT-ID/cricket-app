@@ -2,6 +2,7 @@ import { DurableObject } from 'cloudflare:workers'
 import { and, asc, eq, gt } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
 import { MAX_EVENTS, ScoringError, parseEvent, replay, summarise } from '../shared/scoring'
+import { matchStats } from '../shared/stats'
 import type { Head, LiveMessage, MatchEvent, SyncRequest } from '../shared/types'
 import type { Env } from './env'
 import { events, matches } from './schema'
@@ -43,6 +44,7 @@ export class MatchRoom extends DurableObject<Env> {
 
     let added: MatchEvent[]
     let summary
+    let stats
     const kept = stored.slice(0, req.from)
     try {
       if (!Number.isInteger(req.from) || req.from < 0 || req.from > stored.length)
@@ -51,7 +53,9 @@ export class MatchRoom extends DurableObject<Env> {
       if (kept.length + added.length > MAX_EVENTS) throw new ScoringError('This match is too long')
       const all = [...kept, ...added]
       if (new Set(all.map((e) => e.eid)).size !== all.length) throw new ScoringError('Duplicate event')
-      summary = summarise(match.setup, replay(match.setup, all))
+      const state = replay(match.setup, all)
+      summary = summarise(match.setup, state)
+      stats = state.phase === 'done' ? matchStats(match.setup, state) : null
     } catch (e) {
       if (e instanceof ScoringError) return { ok: false, reason: 'invalid', message: e.message }
       throw e
@@ -61,7 +65,10 @@ export class MatchRoom extends DurableObject<Env> {
     const head: Head = { count: kept.length + added.length, last: added.at(-1)?.eid ?? kept.at(-1)?.eid ?? null }
     // A D1 batch is one transaction: the balls and the summary change together or not at all.
     await db.batch([
-      db.update(matches).set({ summary, eventCount: head.count, lastEid: head.last }).where(eq(matches.id, matchId)),
+      db
+        .update(matches)
+        .set({ summary, stats, eventCount: head.count, lastEid: head.last })
+        .where(eq(matches.id, matchId)),
       ...(req.from < stored.length
         ? [db.delete(events).where(and(eq(events.matchId, matchId), gt(events.seq, req.from)))]
         : []),

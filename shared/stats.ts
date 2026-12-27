@@ -197,7 +197,13 @@ export function matchStats(setup: MatchSetup, state: MatchState): MatchStats {
     scores,
     battedFirst: setup.battingFirst,
     tossWonBy: setup.tossWonBy ?? null,
-    winner: !decided ? null : first.runs === second.runs ? 'tied' : first.runs > second.runs ? setup.battingFirst : other,
+    winner: !decided
+      ? null
+      : first.runs === second.runs
+        ? 'tied'
+        : first.runs > second.runs
+          ? setup.battingFirst
+          : other,
   }
 }
 

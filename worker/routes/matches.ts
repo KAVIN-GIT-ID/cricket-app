@@ -1,9 +1,9 @@
-import { and, asc, desc, eq, inArray } from 'drizzle-orm'
+import { asc, desc, eq, inArray } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
 import { Hono } from 'hono'
 import { replay, summarise } from '../../shared/scoring'
 import type { MatchSetup, Side, SyncRequest } from '../../shared/types'
-import { type App, currentUser, requireUser } from '../lib/auth'
+import { type App, currentUser, requireScorer, requireUser } from '../lib/auth'
 import { bad, text } from '../lib/input'
 import { loadEvents } from '../room'
 import { matches, players, teams } from '../schema'
@@ -22,12 +22,7 @@ const matchId = () => {
 export const matchRoutes = new Hono<App>()
 
 matchRoutes.get('/', requireUser, async (c) => {
-  const rows = await drizzle(c.env.DB)
-    .select()
-    .from(matches)
-    .where(eq(matches.ownerId, c.get('user').id))
-    .orderBy(desc(matches.createdAt))
-    .limit(50)
+  const rows = await drizzle(c.env.DB).select().from(matches).orderBy(desc(matches.createdAt)).limit(50)
   return c.json(
     rows.map((m) => ({
       id: m.id,
@@ -39,8 +34,14 @@ matchRoutes.get('/', requireUser, async (c) => {
   )
 })
 
-matchRoutes.post('/', requireUser, async (c) => {
-  const body = await c.req.json<{ overs?: unknown; freeHit?: unknown; battingFirst?: unknown; sides?: unknown }>()
+matchRoutes.post('/', requireScorer, async (c) => {
+  const body = await c.req.json<{
+    overs?: unknown
+    freeHit?: unknown
+    battingFirst?: unknown
+    tossWonBy?: unknown
+    sides?: unknown
+  }>()
   const overs = Number(body.overs)
   if (!Number.isInteger(overs) || overs < 1 || overs > 50) bad('Overs must be 1 to 50')
   if (body.battingFirst !== 0 && body.battingFirst !== 1) return bad('Choose who bats first')
@@ -52,15 +53,10 @@ matchRoutes.post('/', requireUser, async (c) => {
   if (picks[0].teamId === picks[1].teamId) bad('Choose two different teams')
 
   const db = drizzle(c.env.DB)
-  const owner = c.get('user').id
   const ids = picks.map((p) => p.teamId)
-  const found = await db
-    .select()
-    .from(teams)
-    .where(and(eq(teams.ownerId, owner), inArray(teams.id, ids)))
+  const found = await db.select().from(teams).where(inArray(teams.id, ids))
   const squad = await db.select().from(players).where(inArray(players.teamId, ids)).orderBy(asc(players.position))
-  if ((await db.$count(matches, eq(matches.ownerId, owner))) >= MAX_MATCHES)
-    bad(`You can have up to ${MAX_MATCHES} matches`)
+  if ((await db.$count(matches)) >= MAX_MATCHES) bad(`You can have up to ${MAX_MATCHES} matches`)
   const sides = picks.map((pick): Side => {
     const team = found.find((t) => t.id === pick.teamId) ?? bad('Team not found')
     const playing = squad.filter((p) => p.teamId === team.id && pick.players.includes(p.id))
@@ -68,11 +64,21 @@ matchRoutes.post('/', requireUser, async (c) => {
     return { id: team.id, name: team.name, players: playing.map(({ id, name }) => ({ id, name })) }
   }) as [Side, Side]
 
-  const setup: MatchSetup = { overs, freeHit: body.freeHit !== false, battingFirst: body.battingFirst, sides }
+  const setup: MatchSetup = {
+    overs,
+    freeHit: body.freeHit !== false,
+    battingFirst: body.battingFirst,
+    ...(body.tossWonBy === 0 || body.tossWonBy === 1 ? { tossWonBy: body.tossWonBy } : {}),
+    sides,
+  }
   const id = matchId()
-  await db
-    .insert(matches)
-    .values({ id, ownerId: owner, setup, summary: summarise(setup, replay(setup, [])), createdAt: Date.now() })
+  await db.insert(matches).values({
+    id,
+    ownerId: c.get('user').id,
+    setup,
+    summary: summarise(setup, replay(setup, [])),
+    createdAt: Date.now(),
+  })
   return c.json({ id })
 })
 
@@ -87,7 +93,7 @@ matchRoutes.get('/:id', async (c) => {
   return c.json({
     info: { ...match.setup, id, createdAt: match.createdAt },
     events: await loadEvents(c.env.DB, id),
-    canScore: user?.id === match.ownerId,
+    canScore: user?.role === 'scorer',
   })
 })
 
@@ -99,18 +105,11 @@ matchRoutes.get('/:id/live', async (c) => {
   return c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).fetch(new Request(`https://room/${id}`, c.req.raw))
 })
 
-matchRoutes.post('/:id/sync', requireUser, async (c) => {
+matchRoutes.post('/:id/sync', requireScorer, async (c) => {
   const id = c.req.param('id')
   const body = await c.req.json<SyncRequest>()
   if (!body || !Array.isArray(body.events) || typeof body.expected !== 'object' || !body.expected)
     return bad('Bad request')
-  const owner = await drizzle(c.env.DB)
-    .select({ ownerId: matches.ownerId })
-    .from(matches)
-    .where(eq(matches.id, id))
-    .get()
-  if (!owner) return c.notFound()
-  if (owner.ownerId !== c.get('user').id) return c.json({ error: 'Only the scorer can change this match' }, 403)
   const result = await c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).sync(id, body)
   if (result.ok) return c.json(result.head)
   if (result.reason === 'conflict') return c.json({ error: 'Scored on another device', events: result.events }, 409)
@@ -118,12 +117,9 @@ matchRoutes.post('/:id/sync', requireUser, async (c) => {
   return c.notFound()
 })
 
-matchRoutes.delete('/:id', requireUser, async (c) => {
+matchRoutes.delete('/:id', requireScorer, async (c) => {
   const id = c.req.param('id')
-  const gone = await drizzle(c.env.DB)
-    .delete(matches)
-    .where(and(eq(matches.id, id), eq(matches.ownerId, c.get('user').id)))
-    .returning({ id: matches.id })
+  const gone = await drizzle(c.env.DB).delete(matches).where(eq(matches.id, id)).returning({ id: matches.id })
   if (gone.length) await c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).removed()
   return c.json({ ok: true })
 })

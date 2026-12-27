@@ -4,6 +4,7 @@ import { ErrorText } from '../../components/feedback'
 import { errorMessage } from '../../services/baseApi'
 import type { Session } from '../../services/http'
 import { useSignInMutation } from './authApi'
+import { CodeForm } from './CodeForm'
 
 type GoogleIdentity = {
   accounts: {
@@ -43,25 +44,22 @@ function GoogleButton({ clientId, onCredential }: { clientId: string; onCredenti
 }
 
 export function SignInPage({ session }: { session: Session }) {
-  const [signIn, { error }] = useSignInMutation()
+  const [signIn, { error, isLoading }] = useSignInMutation()
   const [google] = useState(() => (credential: string) => void signIn({ provider: 'google', credential }))
   return (
     <main className="grid min-h-dvh content-center justify-items-center bg-board p-6 text-white">
       <div className="w-full max-w-sm">
         <img src="/icon.svg" alt="" className="-ml-3 size-20" />
-        <h1 className="font-board text-5xl leading-none">Cricket Scorer</h1>
-        <p className="mt-3 mb-8 text-lg text-chalk">
-          Score your match ball by ball. Share one link and everyone follows live.
-        </p>
+        <h1 className="font-board text-5xl leading-none">New Lions</h1>
+        <p className="mt-3 mb-8 text-lg text-chalk">Team stats, results and live scoring for New Lions, Coimbatore.</p>
+        {session.codeLogin && <CodeForm busy={isLoading} onSubmit={(code) => signIn({ provider: 'code', code })} />}
         {session.googleClientId && <GoogleButton clientId={session.googleClientId} onCredential={google} />}
         {session.devLogin && (
           <Button variant="lamp" className="mt-3" onClick={() => signIn({ provider: 'dev' })}>
             Test login (this PC only)
           </Button>
         )}
-        {!session.googleClientId && !session.devLogin && (
-          <p>Sign-in is not set up yet. Add a Google client ID to finish setup.</p>
-        )}
+        {!session.googleClientId && !session.codeLogin && !session.devLogin && <p>Sign-in is not set up yet.</p>}
         <ErrorText>{errorMessage(error)}</ErrorText>
       </div>
     </main>

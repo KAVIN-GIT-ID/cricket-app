@@ -17,6 +17,9 @@
   --color-plate: #070c0a;
   --color-ball: #b8291f;
   --color-lamp: #f4c430;
+  /* Chart pair, checked for colour-blind separation and contrast on white. */
+  --color-ours: #1f8a5f;
+  --color-theirs: #c2410c;
 }
 
 @layer base {

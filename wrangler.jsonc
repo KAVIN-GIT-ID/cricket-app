@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cricket-app",
+  "name": "new-lions",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -8,13 +8,22 @@
     // Static files are free and unlimited; only /api uses the Worker allowance.
     "run_worker_first": ["/api/*"],
   },
-  "d1_databases": [{ "binding": "DB", "database_name": "cricket-db", "migrations_dir": "drizzle" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cricket-db",
+      "database_id": "86533f6b-3011-4eb6-91b3-d9d9988be97a",
+      "migrations_dir": "drizzle",
+    },
+  ],
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }] },
   // The free plan only allows SQLite-backed Durable Objects.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MatchRoom"] }],
   "vars": {
-    // Public value from Google Cloud Console. Sign-in is off until it is set.
+    // Optional. Public value from Google Cloud Console; Google sign-in is off until it is set.
     "GOOGLE_CLIENT_ID": "",
   },
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": true },
 }

@@ -8,15 +8,15 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    cloudflare(),
+    cloudflare({ persistState: process.env.TEST_STATE ? { path: process.env.TEST_STATE } : true }),
     VitePWA({
       registerType: 'autoUpdate',
       outDir: 'dist/client',
       includeAssets: ['icon.svg', 'icon-180.png'],
       manifest: {
-        name: 'Cricket Scorer',
-        short_name: 'Scorer',
-        description: 'Ball-by-ball cricket scoring with live scorecards',
+        name: 'New Lions Cricket',
+        short_name: 'New Lions',
+        description: 'Team stats, results and live scoring',
         display: 'standalone',
         start_url: '/',
         theme_color: '#12281f',

@@ -29,8 +29,8 @@ export function MatchPage() {
         error={missing ? 'This match does not exist or was deleted.' : errorMessage(error)}
         onRetry={missing ? undefined : refetch}
       >
-        <ButtonLink to="/" variant="outline">
-          Go to your matches
+        <ButtonLink to="/matches" variant="outline">
+          Go to matches
         </ButtonLink>
       </PageStatus>
     )
@@ -44,7 +44,7 @@ export function MatchPage() {
     <>
       <header className="sticky top-0 z-10 bg-board text-white">
         <div className="mx-auto flex min-h-14 max-w-2xl items-center gap-2 px-4">
-          {data.canScore && <BackLink to="/" label="Your matches" />}
+          {data.canScore && <BackLink to="/matches" label="Matches" />}
           <h1 className="truncate font-semibold">
             {info.sides[0].name} v {info.sides[1].name}
           </h1>

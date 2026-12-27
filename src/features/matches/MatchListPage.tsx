@@ -5,7 +5,7 @@ import { ErrorText, Loading } from '../../components/feedback'
 import { PageLayout } from '../../components/PageLayout'
 import { errorMessage } from '../../services/baseApi'
 import type { MatchListItem } from '../../services/http'
-import { useSessionQuery, useSignOutMutation } from '../auth/authApi'
+import { useIsScorer, useSessionQuery, useSignOutMutation } from '../auth/authApi'
 import { MatchCard } from './MatchCard'
 import { useDeleteMatchMutation, useMatchesQuery } from './matchesApi'
 
@@ -13,6 +13,7 @@ export function MatchListPage() {
   const session = useSessionQuery()
   // Scores change on the scoring screen, so always ask again on arrival.
   const { data: matches, error, isLoading } = useMatchesQuery(undefined, { refetchOnMountOrArgChange: true })
+  const scorer = useIsScorer()
   const [signOut, signingOut] = useSignOutMutation()
   const [remove, removal] = useDeleteMatchMutation()
   const [removing, setRemoving] = useState<MatchListItem | null>(null)
@@ -25,31 +26,28 @@ export function MatchListPage() {
 
   return (
     <PageLayout
-      title="Your matches"
+      title="Matches"
       action={
-        <nav className="-mr-3 flex">
-          <ButtonLink to="/history" variant="ghost" tight>
-            Results
-          </ButtonLink>
-          <ButtonLink to="/teams" variant="ghost" tight>
-            Teams
-          </ButtonLink>
-        </nav>
+        <ButtonLink to="/teams" variant="ghost" tight className="-mr-2">
+          Teams
+        </ButtonLink>
       }
     >
-      <ButtonLink to="/new" block className="mb-6">
-        New match
-      </ButtonLink>
+      {scorer && (
+        <ButtonLink to="/new" block className="mb-6">
+          New match
+        </ButtonLink>
+      )}
       <ErrorText>{errorMessage(error ?? removal.error ?? signingOut.error)}</ErrorText>
       {isLoading && <Loading what="matches" />}
-      {matches?.length === 0 && <p className="text-soft">No matches yet. Add two teams, then start a new match.</p>}
+      {matches?.length === 0 && <p className="text-soft">No matches scored in this app yet.</p>}
       <ul className="space-y-3">
         {matches?.map((m) => (
-          <MatchCard key={m.id} match={m} onDelete={() => setRemoving(m)} />
+          <MatchCard key={m.id} match={m} onDelete={scorer ? () => setRemoving(m) : undefined} />
         ))}
       </ul>
       <p className="mt-10 text-sm text-soft">
-        Signed in as {session.data?.user?.name}.{' '}
+        Signed in as {session.data?.user?.name} ({scorer ? 'can score' : 'view only'}).{' '}
         <button className="min-h-11 px-1 font-semibold text-ink underline" onClick={() => signOut()}>
           Sign out
         </button>

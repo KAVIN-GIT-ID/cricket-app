@@ -5,4 +5,9 @@ export type Env = {
   ROOMS: DurableObjectNamespace<MatchRoom>
   GOOGLE_CLIENT_ID: string
   DEV_LOGIN?: string
+  /** Secrets. Changing a code signs out everyone who used the old one. */
+  TEAM_CODE?: string
+  SCORER_CODE?: string
+  /** Google accounts that may score, separated by commas. */
+  ALLOWED_EMAILS?: string
 }

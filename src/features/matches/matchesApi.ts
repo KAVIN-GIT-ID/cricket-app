@@ -5,6 +5,7 @@ export type NewMatch = {
   overs: number
   freeHit: boolean
   battingFirst: 0 | 1
+  tossWonBy: 0 | 1
   sides: { teamId: string; players: string[] }[]
 }
 

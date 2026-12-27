@@ -49,7 +49,7 @@ export function ScorePage() {
     <>
       <header className="bg-board text-white">
         <div className="mx-auto flex min-h-12 max-w-2xl items-center justify-between gap-3 px-4">
-          <BackLink to="/" label="Your matches" />
+          <BackLink to="/matches" label="Matches" />
           <span role="status" className={`text-sm ${calm ? 'text-chalk' : 'text-lamp'}`}>
             {STATUS[view.status]}
           </span>

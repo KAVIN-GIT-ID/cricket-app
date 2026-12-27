@@ -8,9 +8,12 @@ export const authApi = baseApi.injectEndpoints({
       extraOptions: { offline: true },
       providesTags: ['Session'],
     }),
-    signIn: b.mutation<User, { provider: 'google'; credential: string } | { provider: 'dev' }>({
+    signIn: b.mutation<
+      User,
+      { provider: 'google'; credential: string } | { provider: 'code'; code: string } | { provider: 'dev' }
+    >({
       query: ({ provider, ...body }) => ({ url: `/auth/${provider}`, method: 'POST', body }),
-      invalidatesTags: ['Session', 'Teams', 'Matches', 'History'],
+      invalidatesTags: ['Session', 'Teams', 'Matches', 'Dashboard'],
     }),
     signOut: b.mutation<unknown, void>({
       query: () => ({ url: '/auth/logout', method: 'POST', body: {} }),
@@ -28,3 +31,6 @@ export const authApi = baseApi.injectEndpoints({
 })
 
 export const { useSessionQuery, useSignInMutation, useSignOutMutation } = authApi
+
+/** Viewers can see everything but not change it. The server enforces this too. */
+export const useIsScorer = () => useSessionQuery().data?.user?.role === 'scorer'

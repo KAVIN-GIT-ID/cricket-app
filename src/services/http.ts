@@ -28,8 +28,8 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   return data as T
 }
 
-export type User = { id: string; name: string }
-export type Session = { user: User | null; googleClientId: string | null; devLogin: boolean }
+export type User = { id: string; name: string; role: 'viewer' | 'scorer' }
+export type Session = { user: User | null; googleClientId: string | null; codeLogin: boolean; devLogin: boolean }
 export type MatchListItem = {
   id: string
   createdAt: number

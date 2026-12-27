@@ -2,10 +2,13 @@ import { Link } from 'react-router'
 import { plural } from '../../../shared/scoring'
 import type { MatchListItem } from '../../services/http'
 
-export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDelete: () => void }) {
+export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDelete?: () => void }) {
   return (
     <li className="overflow-hidden rounded-lg border border-line bg-white">
-      <Link to={m.summary.status === 'done' ? `/m/${m.id}` : `/m/${m.id}/score`} className="block p-4 active:bg-field">
+      <Link
+        to={!onDelete || m.summary.status === 'done' ? `/m/${m.id}` : `/m/${m.id}/score`}
+        className="block p-4 active:bg-field"
+      >
         {m.names.map((name, i) => (
           <span key={i} className="flex justify-between gap-4 text-lg">
             <span className="truncate font-semibold">{name}</span>
@@ -24,9 +27,11 @@ export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDele
           <Link to={`/m/${m.id}`} className="inline-flex min-h-11 items-center px-3 font-semibold text-ink">
             Scorecard
           </Link>
-          <button className="min-h-11 px-3" onClick={onDelete} aria-label={`Delete ${m.names.join(' v ')}`}>
-            Delete
-          </button>
+          {onDelete && (
+            <button className="min-h-11 px-3" onClick={onDelete} aria-label={`Delete ${m.names.join(' v ')}`}>
+              Delete
+            </button>
+          )}
         </span>
       </div>
     </li>

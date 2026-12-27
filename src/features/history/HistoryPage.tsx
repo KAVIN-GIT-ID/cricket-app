@@ -1,79 +1,92 @@
 import { useState } from 'react'
-import { ErrorText, Loading } from '../../components/feedback'
+import { Link } from 'react-router'
+import type { Game, Outcome, Score } from '../../../shared/stats'
+import { PageStatus } from '../../components/feedback'
+import { TextField } from '../../components/fields'
+import { dayText } from '../../components/format'
+import { OutcomeBadge } from '../../components/OutcomeBadge'
 import { PageLayout } from '../../components/PageLayout'
 import { Tabs } from '../../components/Tabs'
-import { errorMessage } from '../../services/baseApi'
-import { type PastMatchItem, useHistoryQuery } from './historyApi'
+import { useIsScorer } from '../auth/authApi'
+import { useDashboard } from '../dashboard/dashboardApi'
 import { ImportButton } from './ImportButton'
-import { type Outcome, outcomeOf } from './outcome'
 
-const BADGE: Record<Outcome, { text: string; look: string }> = {
-  won: { text: 'Won', look: 'bg-board text-white' },
-  lost: { text: 'Lost', look: 'bg-ball text-white' },
-  none: { text: 'No result', look: 'border border-line text-soft' },
-}
+type Filter = 'all' | 'won' | 'lost' | 'other'
+const groupOf = (o: Outcome): Filter => (o === 'won' || o === 'lost' ? o : 'other')
 
 export function HistoryPage() {
-  const { data, error, isLoading } = useHistoryQuery()
-  const [filter, setFilter] = useState<'all' | Outcome>('all')
-  const rows = (data ?? []).map((m) => ({ ...m, outcome: outcomeOf(m) }))
-  const count = (o: Outcome) => rows.filter((m) => m.outcome === o).length
+  const { data, stats, error, refetch } = useDashboard()
+  const scorer = useIsScorer()
+  const [filter, setFilter] = useState<Filter>('all')
+  const [search, setSearch] = useState('')
+  if (!data || !stats) return <PageStatus what="results" error={error} onRetry={refetch} />
+  const found = stats.games.filter((g) => g.opponent.toLowerCase().includes(search.trim().toLowerCase()))
+  const count = (f: Filter) => found.filter((g) => groupOf(g.outcome) === f).length
+  const shown = found.filter((g) => filter === 'all' || groupOf(g.outcome) === filter)
   return (
-    <PageLayout title="Past results" back="/">
-      <ErrorText>{errorMessage(error)}</ErrorText>
-      {isLoading && <Loading what="results" />}
-      {rows.length > 0 && (
-        <>
-          <Tabs
-            label="Show"
-            value={filter}
-            onChange={setFilter}
-            options={[
-              { value: 'all', label: `All ${rows.length}` },
-              { value: 'won', label: `Won ${count('won')}` },
-              { value: 'lost', label: `Lost ${count('lost')}` },
-              { value: 'none', label: `Other ${count('none')}` },
-            ]}
-          />
-          <ul className="mb-8 divide-y divide-line rounded-lg border border-line bg-white">
-            {rows
-              .filter((m) => filter === 'all' || m.outcome === filter)
-              .map((m) => (
-                <PastRow key={m.key} match={m} outcome={m.outcome} />
-              ))}
-          </ul>
-        </>
-      )}
-      {data?.length === 0 && (
-        <p className="mb-4 text-soft">No past results yet. Import a file to add your team and its old matches.</p>
-      )}
-      <ImportButton />
+    <PageLayout title="Results">
+      <TextField
+        hideLabel
+        label="Find an opponent"
+        placeholder="Find an opponent"
+        type="search"
+        className="mb-3"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      <Tabs
+        label="Show"
+        value={filter}
+        onChange={setFilter}
+        options={[
+          { value: 'all', label: `All ${found.length}` },
+          { value: 'won', label: `Won ${count('won')}` },
+          { value: 'lost', label: `Lost ${count('lost')}` },
+          { value: 'other', label: `Other ${count('other')}` },
+        ]}
+      />
+      {shown.length === 0 && <p className="mb-6 text-soft">No matches found.</p>}
+      <ul className="mb-4 divide-y divide-line rounded-lg border border-line bg-white empty:hidden">
+        {shown.map((g) => (
+          <li key={g.key}>
+            {g.matchId ? (
+              <Link to={`/m/${g.matchId}`} className="block active:bg-field">
+                <Row game={g} teamName={data.team!.name} />
+              </Link>
+            ) : (
+              <Row game={g} teamName={data.team!.name} />
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mb-6 text-sm text-soft">
+        Matches scored in this app open a full scorecard. Results from STUMPS have team scores only.
+      </p>
+      {scorer && <ImportButton />}
     </PageLayout>
   )
 }
 
-function PastRow({ match: m, outcome }: { match: PastMatchItem; outcome: Outcome }) {
-  const day = new Date(`${m.playedOn}T00:00`).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-  const badge = BADGE[outcome]
+function Row({ game: g, teamName }: { game: Game; teamName: string }) {
   return (
-    <li className="p-4">
+    <div className="p-4">
       <p className="mb-1.5 flex items-start justify-between gap-3 text-sm text-soft">
-        <span>
-          {[day, m.format, m.stage !== 'Open Match' && m.stage, m.tournament, m.ground].filter(Boolean).join(', ')}
-        </span>
-        <span className={`shrink-0 rounded-sm px-2 py-0.5 font-semibold ${badge.look}`}>{badge.text}</span>
+        {dayText(g.playedOn)}
+        <OutcomeBadge outcome={g.outcome} />
       </p>
-      {m.sides.map((s, i) => (
-        <p key={i} className="flex justify-between gap-4 text-lg">
-          <span className={`truncate ${s.name === m.teamName ? 'font-semibold' : ''}`}>{s.name}</span>
-          <span className="shrink-0 font-board text-xl tabular-nums">{s.score || 'No score'}</span>
-        </p>
-      ))}
-      <p className="mt-1 text-soft">{m.result || (m.finished ? 'Result not recorded' : 'Match was not finished')}</p>
-    </li>
+      <Line name={teamName} score={g.us} strong />
+      <Line name={g.opponent} score={g.them} />
+      <p className="mt-1 text-soft">{g.result || 'Match was not finished'}</p>
+      {g.matchId && <p className="mt-1 font-semibold underline">See full scorecard</p>}
+    </div>
   )
 }
+
+const Line = ({ name, score, strong }: { name: string; score: Score | null; strong?: boolean }) => (
+  <p className="flex justify-between gap-4 text-lg">
+    <span className={`truncate ${strong ? 'font-semibold' : ''}`}>{name}</span>
+    <span className="shrink-0 font-board text-xl tabular-nums">
+      {score ? `${score.runs}/${score.wickets}` : 'No score'}
+    </span>
+  </p>
+)

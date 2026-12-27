@@ -67,7 +67,12 @@ export type PastMatch = {
   battedFirst?: boolean
 }
 
-export type ImportFile = { source: string; team: { name: string; players: { name: string }[] }; matches: PastMatch[]; stats?: StatsSnapshot }
+export type ImportFile = {
+  source: string
+  team: { name: string; players: { name: string }[] }
+  matches: PastMatch[]
+  stats?: StatsSnapshot
+}
 
 export type SyncRequest = {
   /** What the device believes the server holds. */
