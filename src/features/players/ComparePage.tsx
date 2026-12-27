@@ -96,7 +96,7 @@ function Pick({
     <div className="min-w-0 rounded-2xl border border-line bg-white p-3 text-center sm:p-5">
       <Link to={`/players/${player.id}`} className="mx-auto flex w-fit flex-col items-center gap-2 hover:underline">
         <Avatar player={player} size="xl" />
-        <span className="text-lg font-semibold break-words sm:text-2xl">{player.name}</span>
+        <span className="text-lg title break-words sm:text-2xl">{player.name}</span>
       </Link>
       <p className="mb-3 text-soft">
         Ahead in <b className="text-ink tabular-nums">{ahead}</b>
@@ -120,7 +120,7 @@ function Pick({
 
 function CompareRow({ line, a, b }: { line: Line; a: Totals; b: Totals }) {
   const lead = leads(line, a, b)
-  const cell = (side: 'a' | 'b') => `w-1/3 py-3 text-xl tabular-nums ${lead === side ? 'font-semibold text-ours' : ''}`
+  const cell = (side: 'a' | 'b') => `w-1/3 py-3 text-2xl figure ${lead === side ? 'text-ours' : 'font-medium!'}`
   return (
     <tr className="border-b border-line last:border-0">
       <td className={`${cell('a')} pl-4`}>{line.text(a, 'a')}</td>

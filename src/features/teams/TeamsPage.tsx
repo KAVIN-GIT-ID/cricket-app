@@ -31,7 +31,7 @@ export function TeamsPage() {
               disabled={!scorer}
               onClick={() => setEditing(t)}
             >
-              <span className="truncate text-lg font-semibold">{t.name}</span>
+              <span className="truncate text-lg title">{t.name}</span>
               <span className="shrink-0 text-soft">{plural(t.players.length, 'player')}</span>
             </button>
           </li>

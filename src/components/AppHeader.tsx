@@ -19,7 +19,7 @@ export const AppHeader = ({
     <div className="wide">
       <div className="flex min-h-16 items-center gap-3 lg:min-h-20">
         {back && <BackLink to={back} label={backLabel} />}
-        <h1 className="min-w-0 truncate text-lg font-semibold lg:text-2xl">{title}</h1>
+        <h1 className="min-w-0 truncate text-lg title lg:text-2xl">{title}</h1>
         <div className="ml-auto flex shrink-0 items-center gap-1">{action}</div>
       </div>
       {tabs}

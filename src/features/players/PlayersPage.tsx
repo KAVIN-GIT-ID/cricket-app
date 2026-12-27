@@ -140,6 +140,6 @@ const RankRow = ({ player: p, place, board }: { player: PlayerStats; place: numb
       <span className="block truncate font-semibold">{p.name}</span>
       <span className="block text-sm text-soft">{board.detail(p.totals)}</span>
     </span>
-    <span className="shrink-0 text-2xl font-semibold text-name tabular-nums">{board.text(p.totals)}</span>
+    <span className="shrink-0 text-3xl figure text-name">{board.text(p.totals)}</span>
   </Link>
 )

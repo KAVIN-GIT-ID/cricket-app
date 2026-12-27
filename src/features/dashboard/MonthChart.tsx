@@ -12,7 +12,7 @@ export function MonthChart({ months: all }: { months: Dashboard['months'] }) {
   const active = months[picked] ?? months.at(-1)
   if (!active) return null
   const tallest = Math.max(...months.map((m) => m.played))
-  const unit = width > 500 ? Math.min(40, Math.floor(236 / tallest)) : 15
+  const unit = width > 500 ? Math.min(32, Math.floor(186 / tallest)) : 15
   return (
     <figure ref={box}>
       <Legend

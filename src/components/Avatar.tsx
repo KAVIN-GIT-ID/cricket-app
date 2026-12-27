@@ -1,6 +1,6 @@
 import { photoUrl } from './photoUrl'
 
-const SIZE = { md: 'size-12 text-base', lg: 'size-16 text-xl', xl: 'size-24 text-3xl sm:size-32' }
+const SIZE = { md: 'size-12 text-base', lg: 'size-16 text-2xl', xl: 'size-24 text-3xl sm:size-32' }
 
 /** The player's photo, or their initials until there is one. */
 export function Avatar({
@@ -14,7 +14,7 @@ export function Avatar({
   if (player.photo)
     return <img src={photoUrl(player, 'thumb')!} alt="" loading="lazy" className={`${look} bg-line object-cover`} />
   return (
-    <span aria-hidden className={`${look} grid place-items-center bg-total font-semibold text-name`}>
+    <span aria-hidden className={`${look} grid place-items-center bg-total figure text-name`}>
       {initials(player.name)}
     </span>
   )

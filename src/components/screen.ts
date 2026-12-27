@@ -21,7 +21,11 @@ export function useWidth(initial: number) {
   const [width, setWidth] = useState(initial)
   const ref = useCallback((el: HTMLElement | null) => {
     if (!el) return
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)))
+    const observer = new ResizeObserver(([entry]) => {
+      const now = Math.round(entry.contentRect.width)
+      // Zero means not laid out yet: keep the last width rather than draw backwards.
+      if (now) setWidth(now)
+    })
     observer.observe(el)
     return () => observer.disconnect()
   }, [])

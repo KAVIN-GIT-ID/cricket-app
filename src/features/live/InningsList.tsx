@@ -30,7 +30,7 @@ export function InningsList({
           className="flex min-h-14 w-full items-center gap-2 px-4 text-left font-semibold"
         >
           <span className="mr-auto min-w-0 truncate">{battingSide(info, i).name}</span>
-          <span className="text-lg tabular-nums">
+          <span className="text-xl figure">
             {i.runs}/{i.wickets}
           </span>
           <span className="text-sm font-normal text-soft tabular-nums">({oversText(i.legal)} Ov)</span>

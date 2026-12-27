@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { type PlayerStats, RATING_MATCHES } from '../../../shared/stats'
-import lion from '../../assets/lion.webp'
 import { BackLink } from '../../components/Button'
+import { JerseyArt } from '../../components/JerseyArt'
 import { photoUrl } from '../../components/photoUrl'
 import { styleText } from './CareerSection'
 
@@ -33,28 +33,27 @@ export function ProfileCard({
           className="absolute inset-0 -z-10 size-full object-cover object-[50%_15%] sm:object-[50%_25%] lg:object-[50%_15%]"
         />
       ) : (
-        <img
-          src={lion}
-          alt=""
-          className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-4/5 max-w-none -translate-1/2 opacity-15"
+        <JerseyArt
+          name={player.name}
+          number={jersey}
+          className="absolute top-32 left-1/2 -z-10 h-[52%] -translate-x-1/2 drop-shadow-2xl sm:top-20 sm:right-10 sm:left-auto sm:h-3/5 sm:translate-x-0 lg:top-36 lg:right-auto lg:left-1/2 lg:h-[52%] lg:-translate-x-1/2"
         />
       )}
-      {photo && (
-        <div className="absolute inset-0 -z-10 bg-linear-to-b from-board-3/75 via-board-3/10 via-35% to-board-3 to-90%" />
-      )}
+      {/* Keeps the words readable over the picture. */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(20_32_76/.7),transparent_28%_52%,rgb(20_32_76/.8)_74%,rgb(20_32_76)_92%)]" />
       <div className="flex items-start gap-2">
         <BackLink to="/players" label="All players" />
         <div className="min-w-0 pt-1">
-          <h1 className="text-3xl leading-tight font-semibold break-words">{player.name}</h1>
+          <h1 className="text-3xl title break-words">{player.name}</h1>
           <p className="text-chalk">
             {teamName}, {t.matches} {t.matches === 1 ? 'match' : 'matches'}
           </p>
           {style && <p className="text-chalk">{style}</p>}
         </div>
       </div>
-      {(jersey || place > 0) && (
+      {photo && (jersey || place > 0) && (
         <p className="mt-5 flex w-fit flex-col-reverse text-shadow-lg">
-          <span className="text-7xl leading-none font-semibold text-white/80 tabular-nums">{jersey || place}</span>
+          <span className="text-8xl figure text-white/80">{jersey || place}</span>
           <span className="text-sm font-semibold">{jersey ? 'Jersey' : 'MVP rank'}</span>
         </p>
       )}
@@ -76,7 +75,7 @@ export function ProfileCard({
 const Headline = ({ label, value }: { label: string; value: number }) => (
   <div className="flex flex-1 flex-col-reverse px-4 first:pl-0 sm:flex-none lg:flex-1">
     <dt className="text-sm text-chalk">{label}</dt>
-    <dd className="text-3xl leading-tight font-semibold tabular-nums">{value}</dd>
+    <dd className="mb-1 text-5xl figure">{value}</dd>
   </div>
 )
 

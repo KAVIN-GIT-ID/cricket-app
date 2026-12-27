@@ -16,7 +16,7 @@ export function ScoreChart({ games, teamName }: { games: Game[]; teamName: strin
     .toReversed()
   const [picked, setPicked] = useState(shown.length - 1)
   const [box, W] = useWidth(360)
-  const H = W > 500 ? 280 : 190
+  const H = W > 500 ? 230 : 190
   if (shown.length < 2) return <p className="text-soft">The chart appears after two finished matches.</p>
   const top = Math.ceil(Math.max(...shown.flatMap((g) => [g.us!.runs, g.them!.runs])) / 50) * 50
   const y = (runs: number) => TOP + (H - TOP - BOTTOM) * (1 - runs / top)

@@ -10,9 +10,9 @@ export function Scoreboard({ info, state }: { info: MatchInfo; state: MatchState
   return (
     <section className="border-b border-line bg-white lg:overflow-hidden lg:rounded-lg lg:border">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
-        <h2 className="min-w-0 truncate text-lg font-semibold">{battingSide(info, i).name}</h2>
+        <h2 className="min-w-0 truncate text-lg title">{battingSide(info, i).name}</h2>
         <p data-score className="shrink-0 tabular-nums">
-          <b className="text-4xl font-semibold">
+          <b className="text-6xl figure">
             {i.runs}/{i.wickets}
           </b>{' '}
           <span className="text-soft">

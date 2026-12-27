@@ -86,10 +86,10 @@ export function SignInPage({ session }: { session: Session }) {
             height={1044}
             className="mx-auto h-auto w-56 drop-shadow-2xl sm:w-72 lg:w-[34rem]"
           />
-          <p className="mt-6 hidden text-2xl text-chalk lg:block">Every ball. Every run. Every New Lions match.</p>
+          <p className="mt-6 hidden text-xl text-chalk lg:block">Every ball. Every run. Every New Lions match.</p>
         </div>
         <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
-          <h1 className="text-3xl leading-tight font-semibold">{known ? 'Welcome back' : 'Welcome to New Lions'}</h1>
+          <h1 className="text-3xl title">{known ? 'Welcome back' : 'Welcome to New Lions'}</h1>
           <p className="mt-2 mb-6 text-soft">Sign in to see team stats, results and live scores.</p>
           {known && (
             <div className="mb-4 flex items-center gap-3 rounded-xl border border-line bg-field p-3">

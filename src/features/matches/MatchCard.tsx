@@ -4,15 +4,15 @@ import type { MatchListItem } from '../../services/http'
 
 export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDelete?: () => void }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+    <li className="flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-xs">
       <Link
         to={!onDelete || m.summary.status === 'done' ? `/m/${m.id}` : `/m/${m.id}/score`}
         className="block flex-1 p-4 hover:bg-field active:bg-field"
       >
         {m.names.map((name, i) => (
-          <span key={i} className="flex justify-between gap-4 text-lg">
+          <span key={i} className="flex items-baseline justify-between gap-4">
             <span className="truncate font-semibold">{name}</span>
-            <span className="shrink-0 text-xl font-semibold tabular-nums">{m.summary.scores[i]}</span>
+            <span className="shrink-0 text-2xl figure">{m.summary.scores[i]}</span>
           </span>
         ))}
         <span className="mt-1 block text-soft">

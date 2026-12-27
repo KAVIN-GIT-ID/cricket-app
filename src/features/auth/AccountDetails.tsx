@@ -15,9 +15,16 @@ export function AccountDetails() {
   if (!user) return null
   return (
     <>
-      <p className="mb-4 text-soft">
-        Signed in as <b className="text-ink">{user.name}</b> ({user.role === 'scorer' ? 'can score' : 'view only'})
-      </p>
+      <div className="mb-5 flex items-center gap-3 rounded-xl p-4 text-white bg-stadium">
+        <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15 text-xl figure">
+          {user.name[0]?.toUpperCase()}
+        </span>
+        <p className="min-w-0">
+          <span className="sr-only">Signed in as </span>
+          <b className="block truncate text-lg">{user.name}</b>
+          <span className="block text-sm text-chalk">{user.role === 'scorer' ? 'Can score' : 'View only'}</span>
+        </p>
+      </div>
       <ErrorText>{errorMessage(error)}</ErrorText>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Button variant="outline" disabled={isLoading} onClick={() => signOut({})}>

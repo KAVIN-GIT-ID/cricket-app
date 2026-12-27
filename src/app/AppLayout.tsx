@@ -26,7 +26,7 @@ function SideNav() {
             key={to}
             to={to}
             end={to === '/'}
-            className="flex min-h-12 items-center gap-3 rounded-lg px-4 text-lg text-chalk hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-board"
+            className="flex min-h-12 items-center gap-3 rounded-lg px-4 font-medium text-chalk hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-board"
           >
             <Icon />
             {label}

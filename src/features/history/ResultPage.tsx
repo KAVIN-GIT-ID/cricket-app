@@ -94,9 +94,9 @@ function TeamScore({ name, score, overs }: { name: string; score: Score | null; 
   const played = overs ? oversOf(overs) : null
   return (
     <div className="mt-4 flex items-end justify-between gap-4">
-      <p className="min-w-0 text-xl font-semibold break-words">{name}</p>
+      <p className="min-w-0 text-xl title break-words">{name}</p>
       <p className="shrink-0 text-right tabular-nums">
-        <b className="text-4xl leading-none font-semibold">{score ? `${score.runs}/${score.wickets}` : 'No score'}</b>
+        <b className="text-6xl figure">{score ? `${score.runs}/${score.wickets}` : 'No score'}</b>
         {score && played && (
           <span className="mt-1 block text-sm text-chalk">
             {overs} overs, {decimal(score.runs / played)} an over

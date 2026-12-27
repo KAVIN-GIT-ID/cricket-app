@@ -40,7 +40,7 @@ export default defineConfig({
             },
           },
         ],
-        globPatterns: ['**/*.{js,css,html,svg,png,webp}', '**/outfit*-latin-[0-9]*.woff2'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp}', '**/archivo-latin-wdth-normal*.woff2'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//, /^\/privacy/, /^\/\.well-known\//],
       },
