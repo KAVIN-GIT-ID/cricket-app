@@ -78,12 +78,12 @@ export function ScorePage() {
         <div className="min-w-0">
           <Scoreboard info={view.info} state={state} />
           {wide && latest && (
-            <section aria-label="Scorecard" className="mt-4 overflow-hidden rounded-lg border border-line bg-white">
+            <section aria-label="Scorecard" className="mt-4 overflow-hidden rounded-lg border border-line bg-sheet">
               <Scorecard info={view.info} innings={latest} />
             </section>
           )}
         </div>
-        <main className="px-4 pt-4 pb-8 sm:px-6 lg:sticky lg:top-24 lg:rounded-lg lg:border lg:border-line lg:bg-white lg:p-6">
+        <main className="px-4 pt-4 pb-8 sm:px-6 lg:sticky lg:top-24 lg:rounded-lg lg:border lg:border-line lg:bg-sheet lg:p-6">
           <ErrorText>{error ?? view.message}</ErrorText>
           {/* A new key after every event clears half-made choices, such as a selected extra. */}
           <NextStep key={`${view.events.length}:${view.events.at(-1)?.eid}`} info={view.info} state={state} add={add} />

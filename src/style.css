@@ -21,6 +21,10 @@
   /* Chart pair, checked for colour-blind separation and contrast on white. */
   --color-ours: #1f8a5f;
   --color-theirs: #c2410c;
+  --color-us: #b8860b;
+  --color-them: #2f6fde;
+  /* Cards, fields and dialogs. */
+  --color-sheet: #fff;
 }
 
 /* One typeface in three widths: wide for titles, normal for reading, narrow for scores. */
@@ -47,7 +51,7 @@
     linear-gradient(120deg, #3f61b8, #26336b 85%);
 }
 
-/* A band of light that crosses the card now and then, inside a thin gold edge. */
+/* A thin gold edge, and a band of light that crosses the card once when the app is opened (see shineOnce). */
 @utility shine {
   &::before {
     content: '';
@@ -67,7 +71,10 @@
     background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent);
     transform: translateX(-160%) skewX(-18deg);
     pointer-events: none;
-    animation: shine 7s ease-in-out var(--shine-delay, 0s) infinite;
+    animation: shine 1.4s ease-in-out calc(0.5s + var(--shine-delay, 0s)) both;
+  }
+  :root[data-shone] &::after {
+    animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
     &::after {
@@ -76,12 +83,7 @@
   }
 }
 @keyframes shine {
-  0%,
-  8% {
-    transform: translateX(-160%) skewX(-18deg);
-  }
-  24%,
-  100% {
+  to {
     transform: translateX(320%) skewX(-18deg);
   }
 }
@@ -107,7 +109,7 @@
 
 @layer base {
   body {
-    @apply bg-field font-sans text-ink antialiased;
+    @apply bg-sheet font-sans text-ink antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   button:not(:disabled),

@@ -38,7 +38,7 @@ export function ScoringPad({ info, innings, add }: { info: MatchInfo; innings: I
             key={x}
             aria-pressed={on.has(x)}
             onClick={() => toggle(x)}
-            className="min-h-12 rounded-md border border-line bg-white font-semibold aria-pressed:border-ink aria-pressed:bg-lamp"
+            className="min-h-12 rounded-md border border-line bg-sheet font-semibold aria-pressed:border-ink aria-pressed:bg-lamp"
           >
             {label}
           </button>
@@ -52,7 +52,7 @@ export function ScoringPad({ info, innings, add }: { info: MatchInfo; innings: I
             disabled={byes && !on.has('nb') && r === 0}
             onClick={() => add(makeBall(on, r))}
             aria-label={`${r} ${r === 1 ? 'run' : 'runs'}`}
-            className={`${plate} bg-white ${r === 4 || r === 6 ? 'border-2 border-board' : 'border border-line'}`}
+            className={`${plate} bg-sheet ${r === 4 || r === 6 ? 'border-2 border-board' : 'border border-line'}`}
           >
             {on.has('wd') || on.has('nb') ? `+${r}` : r}
           </button>

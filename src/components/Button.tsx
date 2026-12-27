@@ -4,11 +4,11 @@ import { BackIcon } from './icons'
 
 const VARIANTS = {
   primary: 'bg-board text-white hover:bg-board-2 active:bg-board-2',
-  outline: 'border border-line bg-white hover:bg-field active:bg-field',
+  outline: 'border border-line bg-sheet hover:bg-field active:bg-field',
   danger: 'bg-ball text-white',
   ghost: '',
   onDark: 'border border-white/50 text-white',
-  lamp: 'bg-lamp text-ink',
+  lamp: 'bg-lamp text-board-3',
 }
 type Look = { variant?: keyof typeof VARIANTS; block?: boolean; tight?: boolean }
 

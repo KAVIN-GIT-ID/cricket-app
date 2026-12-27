@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
 import { type Dashboard, type Tally, winRate } from '../../../shared/stats'
+import { Panel } from '../../components/Panel'
 import { Ring } from '../../components/Ring'
 
 const wins = (t: Tally) => `won ${t.won} of ${t.played}`
@@ -16,7 +16,7 @@ export function WinPanels({ stats }: { stats: Dashboard }) {
         ? 'We win more when batting first'
         : 'We win more when chasing'
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-3 md:grid-cols-2 lg:gap-4 xl:grid-cols-3">
       <Panel title="Batting first or chasing" note={better}>
         <div className="grid grid-cols-2 gap-3">
           <Ring share={first} label="Batting first" note={wins(battingFirst)} />
@@ -38,32 +38,14 @@ export function WinPanels({ stats }: { stats: Dashboard }) {
             note={`${toss.won} of ${toss.matches}`}
           />
           <dl className="space-y-4">
-            <Bar label="To bat" value={toss.batFirst} top={toss.won} className="bg-board" />
-            <Bar label="To bowl" value={toss.bowlFirst} top={toss.won} className="bg-board" />
+            <Bar label="To bat" value={toss.batFirst} top={toss.won} className="bg-them" />
+            <Bar label="To bowl" value={toss.bowlFirst} top={toss.won} className="bg-them" />
           </dl>
         </div>
       </Panel>
     </div>
   )
 }
-
-const Panel = ({
-  title,
-  note,
-  className = '',
-  children,
-}: {
-  title: string
-  note?: string
-  className?: string
-  children: ReactNode
-}) => (
-  <section className={`flex flex-col rounded-xl border border-line bg-white p-4 shadow-xs lg:p-5 ${className}`}>
-    <h3 className="text-base title">{title}</h3>
-    {note && <p className="mt-0.5 text-sm text-soft">{note}</p>}
-    <div className="my-auto pt-4">{children}</div>
-  </section>
-)
 
 const Bar = ({ label, value, top, className }: { label: string; value?: number; top: number; className: string }) => (
   <div>

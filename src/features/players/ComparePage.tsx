@@ -55,7 +55,7 @@ export function ComparePage() {
       <div className="grid gap-x-8 lg:grid-cols-2">
         {groups.map((g) => (
           <Section key={g.title} title={g.title}>
-            <table className="w-full table-fixed overflow-hidden rounded-lg bg-white">
+            <table className="w-full table-fixed overflow-hidden rounded-lg bg-sheet">
               <thead className="sr-only">
                 <tr>
                   <th scope="col">{a.name}</th>
@@ -93,7 +93,7 @@ function Pick({
   onPick: (id: string) => void
 }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-white p-3 text-center sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-line bg-sheet p-3 text-center sm:p-5">
       <Link to={`/players/${player.id}`} className="mx-auto flex w-fit flex-col items-center gap-2 hover:underline">
         <Avatar player={player} size="xl" />
         <span className="text-lg title break-words sm:text-2xl">{player.name}</span>

@@ -1,6 +1,6 @@
 import { type ComponentProps, useId } from 'react'
 
-const FIELD = 'min-h-12 w-full rounded-md border border-line bg-white px-3 text-base'
+const FIELD = 'min-h-12 w-full rounded-md border border-line bg-sheet px-3 text-base'
 const LABEL = 'mb-1.5 block font-semibold'
 
 export function TextField({
@@ -68,7 +68,7 @@ export function ChoiceField<T extends string>({
             type="button"
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
-            className="min-h-12 rounded-md border border-line bg-white px-4 text-left aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
+            className="min-h-12 rounded-md border border-line bg-sheet px-4 text-left aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
           >
             {o.label}
             {o.note && <span className="ml-2 text-sm tabular-nums opacity-75">{o.note}</span>}

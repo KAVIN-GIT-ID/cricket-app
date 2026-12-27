@@ -29,7 +29,7 @@ export function StatsTable<T extends { id: string }>({
 }) {
   const cell = 'py-3 pl-2.5 text-right tabular-nums last:pr-4'
   return (
-    <table className="w-full bg-white">
+    <table className="w-full bg-sheet">
       <thead className="bg-field text-sm text-soft">
         <tr>
           <th scope="col" className="py-2.5 pl-4 text-left font-semibold">

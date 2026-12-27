@@ -5,14 +5,25 @@ import { OutcomeBadge } from '../../components/OutcomeBadge'
 import { gameLink } from './gameLink'
 
 /** One finished match. `feature` is the large version for the newest one. */
-export function ResultCard({ game: g, teamName, feature }: { game: Game; teamName: string; feature?: boolean }) {
+export function ResultCard({
+  game: g,
+  teamName,
+  feature,
+  glass,
+}: {
+  game: Game
+  teamName: string
+  feature?: boolean
+  /** For the large version on top of a header. */
+  glass?: boolean
+}) {
   return (
     <Link
       to={gameLink(g)}
       className={`relative flex h-full flex-col overflow-hidden rounded-xl ${
         feature
-          ? 'shine p-5 text-white shadow-md bg-stadium sm:p-6'
-          : 'border border-line bg-white p-4 shadow-xs hover:border-board'
+          ? `shine p-5 text-white shadow-md sm:p-6 ${glass ? 'bg-board-3/60 backdrop-blur-sm' : 'bg-stadium'}`
+          : 'border border-line bg-sheet p-4 shadow-xs hover:border-board'
       }`}
     >
       <span className={`mb-2 flex items-center justify-between gap-3 text-sm ${feature ? 'text-chalk' : 'text-soft'}`}>

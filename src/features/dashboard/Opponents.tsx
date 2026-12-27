@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Dashboard, Outcome } from '../../../shared/stats'
 import { Button } from '../../components/Button'
+import { Chips } from '../../components/Chips'
 import { TextField } from '../../components/fields'
 import { dayText } from '../../components/format'
 import { OutcomeBadge } from '../../components/OutcomeBadge'
@@ -27,11 +28,12 @@ export function Opponents({ list }: { list: Opponent[] }) {
   const found = list.filter((o) => o.name.toLowerCase().includes(search.trim().toLowerCase()))
   const matching = found.filter((o) => filter === 'all' || standing(o) === filter)
   const shown = all ? matching : matching.slice(0, FIRST)
-  const chips: { value: Filter; label: string }[] = [
-    { value: 'all', label: 'All' },
-    { value: 'ahead', label: 'Ahead' },
-    { value: 'level', label: 'Level' },
-    { value: 'behind', label: 'Behind' },
+  const count = (f: Filter) => found.filter((o) => standing(o) === f).length
+  const chips: { value: Filter; label: string; count: number }[] = [
+    { value: 'all', label: 'All', count: found.length },
+    { value: 'ahead', label: 'Ahead', count: count('ahead') },
+    { value: 'level', label: 'Level', count: count('level') },
+    { value: 'behind', label: 'Behind', count: count('behind') },
   ]
   return (
     <Section title="Against each team" note={`${list.length} opponents, most played first`}>
@@ -45,22 +47,7 @@ export function Opponents({ list }: { list: Opponent[] }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <div role="group" aria-label="Our record" className="flex flex-wrap gap-2">
-          {chips.map((c) => (
-            <button
-              key={c.value}
-              type="button"
-              aria-pressed={filter === c.value}
-              onClick={() => setFilter(c.value)}
-              className="min-h-11 rounded-full border border-line bg-white px-3.5 text-sm font-semibold hover:border-board aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
-            >
-              {c.label}{' '}
-              <span className="font-normal tabular-nums">
-                {c.value === 'all' ? found.length : found.filter((o) => standing(o) === c.value).length}
-              </span>
-            </button>
-          ))}
-        </div>
+        <Chips label="Our record" options={chips} value={filter} onChange={setFilter} />
       </div>
       {shown.length === 0 && <p className="py-4 text-soft">No teams found.</p>}
       <ul className="grid gap-3 empty:hidden sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6">
@@ -68,7 +55,7 @@ export function Opponents({ list }: { list: Opponent[] }) {
           <li key={o.name}>
             <Link
               to={o.played === 1 ? gameLink(o.last) : `/results?find=${encodeURIComponent(o.name)}`}
-              className="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-xs hover:border-board"
+              className="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-sheet px-4 py-3 shadow-xs hover:border-board"
             >
               <span className="min-w-0">
                 <span className="block truncate font-semibold text-name">{o.name}</span>

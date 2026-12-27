@@ -17,7 +17,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose?: 
         e.preventDefault()
         onClose?.()
       }}
-      className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-white p-5 pb-8 text-ink sm:mb-auto sm:rounded-xl"
+      className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-sheet p-5 pb-8 text-ink sm:mb-auto sm:rounded-xl"
     >
       <h2 className="mb-4 text-xl title">{title}</h2>
       {children}

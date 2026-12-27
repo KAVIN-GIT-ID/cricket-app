@@ -57,7 +57,7 @@ export function PlayersPage() {
               key={b.id}
               aria-pressed={b === board}
               onClick={() => setBoardId(b.id)}
-              className="min-h-11 shrink-0 rounded-full border border-line bg-white px-4 aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
+              className="min-h-11 shrink-0 rounded-full border border-line bg-sheet px-4 aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
             >
               {b.label}
             </button>
@@ -80,7 +80,7 @@ export function PlayersPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line bg-white xl:block 2xl:mt-0">
+          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line bg-sheet xl:block 2xl:mt-0">
             <StatsTable
               title="Player"
               middle
@@ -130,7 +130,7 @@ export function PlayersPage() {
 const RankRow = ({ player: p, place, board }: { player: PlayerStats; place: number; board: Board }) => (
   <Link
     to={`/players/${p.id}`}
-    className="flex min-h-20 items-center gap-3 rounded-xl border border-line bg-white p-3 hover:bg-field active:bg-field"
+    className="flex min-h-20 items-center gap-3 rounded-xl border border-line bg-sheet p-3 hover:bg-field active:bg-field"
   >
     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-total font-semibold text-name tabular-nums">
       {place}

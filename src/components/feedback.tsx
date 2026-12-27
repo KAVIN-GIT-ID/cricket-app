@@ -3,7 +3,7 @@ import { Button } from './Button'
 
 export const ErrorText = ({ children }: { children: ReactNode }) =>
   children ? (
-    <p role="alert" className="my-3 rounded-md border border-ball bg-white p-3 text-ball">
+    <p role="alert" className="my-3 rounded-md border border-ball bg-sheet p-3 text-ball">
       {children}
     </p>
   ) : null

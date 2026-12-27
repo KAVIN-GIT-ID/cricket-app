@@ -88,7 +88,7 @@ export function SignInPage({ session }: { session: Session }) {
           />
           <p className="mt-6 hidden text-xl text-chalk lg:block">Every ball. Every run. Every New Lions match.</p>
         </div>
-        <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+        <div className="w-full max-w-md rounded-2xl bg-sheet p-6 shadow-2xl sm:p-8">
           <h1 className="text-3xl title">{known ? 'Welcome back' : 'Welcome to New Lions'}</h1>
           <p className="mt-2 mb-6 text-soft">Sign in to see team stats, results and live scores.</p>
           {known && (

@@ -54,7 +54,7 @@ export function ResultPage() {
             </p>
           </section>
           <Section title="Match details">
-            <dl className="divide-y divide-line rounded-lg border border-line bg-white">
+            <dl className="divide-y divide-line rounded-lg border border-line bg-sheet">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-6 px-4 py-3">
                   <dt className="text-soft">{f.label}</dt>
@@ -77,7 +77,7 @@ export function ResultPage() {
               ]}
             />
           )}
-          <ul className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+          <ul className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-sheet">
             {meetings.map((g) => (
               <li key={g.key}>
                 <Meeting game={g} current={g === game} />

@@ -4,7 +4,7 @@ import type { MatchListItem } from '../../services/http'
 
 export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDelete?: () => void }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-xs">
+    <li className="flex flex-col overflow-hidden rounded-xl border border-line bg-sheet shadow-xs">
       <Link
         to={!onDelete || m.summary.status === 'done' ? `/m/${m.id}` : `/m/${m.id}/score`}
         className="block flex-1 p-4 hover:bg-field active:bg-field"

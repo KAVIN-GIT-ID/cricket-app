@@ -77,7 +77,7 @@ export function MatchListPage() {
           </div>
           <Link
             to="/results"
-            className="mt-4 flex min-h-12 items-center justify-center rounded-md border border-line bg-white font-semibold hover:border-board sm:inline-flex sm:px-8"
+            className="mt-4 flex min-h-12 items-center justify-center rounded-md border border-line bg-sheet font-semibold hover:border-board sm:inline-flex sm:px-8"
           >
             See all {stats!.games.length} results
           </Link>

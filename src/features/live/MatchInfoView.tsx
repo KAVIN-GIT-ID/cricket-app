@@ -13,7 +13,7 @@ export function MatchInfoView({ info }: { info: MatchInfo }) {
     ['Free hit', info.freeHit ? 'After a no-ball' : 'Not used'],
   ]
   return (
-    <div className="bg-white lg:overflow-hidden lg:rounded-lg lg:border lg:border-line">
+    <div className="bg-sheet lg:overflow-hidden lg:rounded-lg lg:border lg:border-line">
       <dl>
         {facts.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-6 border-b border-line px-4 py-3">

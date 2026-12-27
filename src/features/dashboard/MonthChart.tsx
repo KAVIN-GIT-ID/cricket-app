@@ -12,7 +12,7 @@ export function MonthChart({ months: all }: { months: Dashboard['months'] }) {
   const active = months[picked] ?? months.at(-1)
   if (!active) return null
   const tallest = Math.max(...months.map((m) => m.played))
-  const unit = width > 500 ? Math.min(32, Math.floor(186 / tallest)) : 15
+  const unit = width > 500 ? Math.min(36, Math.floor(222 / tallest)) : 15
   return (
     <figure ref={box}>
       <Legend
@@ -21,7 +21,7 @@ export function MonthChart({ months: all }: { months: Dashboard['months'] }) {
           { label: 'Lost', className: 'bg-theirs' },
         ]}
       />
-      <div className="flex rounded-lg border border-line bg-white px-2 pt-3">
+      <div className="flex">
         {months.map((m, n) => (
           <button
             key={m.month}
@@ -49,7 +49,7 @@ export function MonthChart({ months: all }: { months: Dashboard['months'] }) {
           </button>
         ))}
       </div>
-      <figcaption aria-live="polite" className="mt-2 text-sm">
+      <figcaption aria-live="polite" className="mt-3 rounded-lg bg-field px-3 py-2 text-sm">
         <b>{monthText(active.month)}</b>:{' '}
         {active.played
           ? `${active.won} won, ${active.lost} lost${active.tied ? `, ${active.tied} tied` : ''}`

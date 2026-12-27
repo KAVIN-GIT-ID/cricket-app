@@ -3,7 +3,7 @@ import type { Outcome } from '../../shared/stats'
 const LOOK: Record<Outcome, { text: string; letter: string; className: string }> = {
   won: { text: 'Won', letter: 'W', className: 'bg-ours text-white' },
   lost: { text: 'Lost', letter: 'L', className: 'bg-ball text-white' },
-  tied: { text: 'Tied', letter: 'T', className: 'bg-lamp text-ink' },
+  tied: { text: 'Tied', letter: 'T', className: 'bg-lamp text-board-3' },
   none: { text: 'No result', letter: '–', className: 'border border-line text-soft' },
 }
 

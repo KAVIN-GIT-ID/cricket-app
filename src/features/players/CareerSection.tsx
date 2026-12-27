@@ -117,7 +117,7 @@ const Names = ({ title, list }: { title: string; list: string[] }) =>
       <h3 className="font-semibold">{title}</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
         {list.map((x, n) => (
-          <li key={n} className="rounded-sm border border-line bg-white px-2 py-1 break-words">
+          <li key={n} className="rounded-sm border border-line bg-sheet px-2 py-1 break-words">
             {x}
           </li>
         ))}
