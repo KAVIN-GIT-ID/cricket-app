@@ -3,6 +3,7 @@ import { ButtonLink } from '../../components/Button'
 import { ConfirmDialog } from '../../components/Dialog'
 import { ErrorText, Loading } from '../../components/feedback'
 import { PageLayout } from '../../components/PageLayout'
+import { PrivacyLink } from '../../components/PrivacyLink'
 import { errorMessage } from '../../services/baseApi'
 import type { MatchListItem } from '../../services/http'
 import { useIsScorer, useSessionQuery, useSignOutMutation } from '../auth/authApi'
@@ -58,6 +59,7 @@ export function MatchListPage() {
             Delete my sign-in details
           </button>
         )}
+        <PrivacyLink className="text-ink" />
       </p>
       {forgetting && (
         <ConfirmDialog

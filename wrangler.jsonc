@@ -15,6 +15,13 @@
       "database_id": "86533f6b-3011-4eb6-91b3-d9d9988be97a",
       "migrations_dir": "drizzle",
     },
+    // Made-up data for app store reviewers. See worker/lib/demo.ts.
+    {
+      "binding": "DEMO_DB",
+      "database_name": "cricket-demo",
+      "database_id": "ec63833b-eea4-49ed-9414-a9872b83bb67",
+      "migrations_dir": "drizzle",
+    },
   ],
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }] },
   // The free plan only allows SQLite-backed Durable Objects.

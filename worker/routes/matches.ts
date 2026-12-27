@@ -1,6 +1,6 @@
 import { asc, desc, eq, inArray } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/d1'
-import { Hono } from 'hono'
+import { type Context, Hono } from 'hono'
 import { replay, summarise } from '../../shared/scoring'
 import type { MatchSetup, Side, SyncRequest } from '../../shared/types'
 import { type App, currentUser, requireScorer, requireUser } from '../lib/auth'
@@ -18,6 +18,9 @@ const matchId = () => {
     for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < 248 && id.length < 12) id += letters[b % 31]
   return id
 }
+
+/** Demo matches get rooms of their own. */
+const roomFor = (c: Context<App>, id: string) => c.env.ROOMS.get(c.env.ROOMS.idFromName(c.env.demo ? `demo/${id}` : id))
 
 export const matchRoutes = new Hono<App>()
 
@@ -102,7 +105,7 @@ matchRoutes.get('/:id/live', async (c) => {
   const id = c.req.param('id')
   if (!(await drizzle(c.env.DB).select({ id: matches.id }).from(matches).where(eq(matches.id, id)).get()))
     return c.notFound()
-  return c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).fetch(new Request(`https://room/${id}`, c.req.raw))
+  return roomFor(c, id).fetch(new Request(`https://room/${id}${c.env.demo ? '?demo' : ''}`, c.req.raw))
 })
 
 matchRoutes.post('/:id/sync', requireScorer, async (c) => {
@@ -110,7 +113,7 @@ matchRoutes.post('/:id/sync', requireScorer, async (c) => {
   const body = await c.req.json<SyncRequest>()
   if (!body || !Array.isArray(body.events) || typeof body.expected !== 'object' || !body.expected)
     return bad('Bad request')
-  const result = await c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).sync(id, body)
+  const result = await roomFor(c, id).sync(id, body, !!c.env.demo)
   if (result.ok) return c.json(result.head)
   if (result.reason === 'conflict') return c.json({ error: 'Scored on another device', events: result.events }, 409)
   if (result.reason === 'invalid') return c.json({ error: result.message }, 422)
@@ -120,6 +123,6 @@ matchRoutes.post('/:id/sync', requireScorer, async (c) => {
 matchRoutes.delete('/:id', requireScorer, async (c) => {
   const id = c.req.param('id')
   const gone = await drizzle(c.env.DB).delete(matches).where(eq(matches.id, id)).returning({ id: matches.id })
-  if (gone.length) await c.env.ROOMS.get(c.env.ROOMS.idFromName(id)).removed()
+  if (gone.length) await roomFor(c, id).removed()
   return c.json({ ok: true })
 })

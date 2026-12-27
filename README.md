@@ -37,13 +37,14 @@ npm run dev
 
 ## Who can do what
 
-| Sign in with                   | Access                                              |
-| ------------------------------ | --------------------------------------------------- |
-| No sign-in                     | One live scorecard, only with its link              |
-| `TEAM_CODE`                    | View all stats, results and matches                 |
-| `SCORER_CODE`                  | Everything above, plus scoring, teams and importing |
-| Any Google account             | Same as the team code                               |
-| Google, if in `ALLOWED_EMAILS` | Same as the scorer code                             |
+| Sign in with                   | Access                                                    |
+| ------------------------------ | --------------------------------------------------------- |
+| No sign-in                     | One live scorecard, only with its link                    |
+| `TEAM_CODE`                    | View all stats, results and matches                       |
+| `REVIEW_CODE`                  | Everything, on a separate demo database with made-up data |
+| `SCORER_CODE`                  | Everything above, plus scoring, teams and importing       |
+| Any Google account             | Same as the team code                                     |
+| Google, if in `ALLOWED_EMAILS` | Same as the scorer code                                   |
 
 Changing a code signs out everyone who used the old one.
 

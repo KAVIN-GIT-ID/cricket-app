@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../components/Button'
 import { ErrorText } from '../../components/feedback'
+import { PrivacyLink } from '../../components/PrivacyLink'
 import { errorMessage } from '../../services/baseApi'
 import type { Session } from '../../services/http'
 import { useSignInMutation } from './authApi'
@@ -49,7 +50,7 @@ export function SignInPage({ session }: { session: Session }) {
   return (
     <main className="grid min-h-dvh content-center justify-items-center p-6 text-white bg-stadium">
       <div className="w-full max-w-sm">
-        <img src="/icon.svg" alt="" className="mb-4 size-20 rounded-2xl" />
+        <img src="/icon-192.png" alt="" className="mb-4 size-20 rounded-2xl" />
         <h1 className="text-5xl leading-none font-semibold">New Lions</h1>
         <p className="mt-3 mb-8 text-lg text-chalk">Team stats, results and live scoring for New Lions, Coimbatore.</p>
         {session.codeLogin && <CodeForm busy={isLoading} onSubmit={(code) => signIn({ provider: 'code', code })} />}
@@ -61,6 +62,7 @@ export function SignInPage({ session }: { session: Session }) {
         )}
         {!session.googleClientId && !session.codeLogin && !session.devLogin && <p>Sign-in is not set up yet.</p>}
         <ErrorText>{errorMessage(error)}</ErrorText>
+        <PrivacyLink className="mt-6 -ml-1 text-sm text-chalk" />
       </div>
     </main>
   )

@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       outDir: 'dist/client',
-      includeAssets: ['icon.svg', 'icon-180.png'],
+      includeAssets: ['icon-180.png'],
       manifest: {
         name: 'New Lions Cricket',
         short_name: 'New Lions',
@@ -24,7 +24,7 @@ export default defineConfig({
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

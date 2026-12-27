@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { type App, currentUser, devLoginAllowed } from './lib/auth'
+import { useDemo } from './lib/demo'
 import { BadInput } from './lib/input'
 import { authRoutes } from './routes/auth'
 import { dashboardRoutes } from './routes/dashboard'
@@ -31,6 +32,9 @@ app.use(async (c, next) => {
     c.header('X-Content-Type-Options', 'nosniff')
   }
 })
+
+// Signing in always starts from the real app, even from a demo session.
+app.use((c, next) => (/\/auth\/(code|google|dev)$/.test(c.req.path) ? next() : useDemo(c, next)))
 
 app.get('/session', async (c) =>
   c.json({

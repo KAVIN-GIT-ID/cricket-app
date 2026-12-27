@@ -28,17 +28,19 @@ export class MatchRoom extends DurableObject<Env> {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'))
   }
 
-  sync(matchId: string, req: SyncRequest): Promise<SyncResult> {
-    const run = this.queue.then(() => this.applySync(matchId, req))
+  private db = (demo: boolean) => (demo ? this.env.DEMO_DB : this.env.DB)
+
+  sync(matchId: string, req: SyncRequest, demo: boolean): Promise<SyncResult> {
+    const run = this.queue.then(() => this.applySync(matchId, req, this.db(demo)))
     this.queue = run.catch(() => {})
     return run
   }
 
-  private async applySync(matchId: string, req: SyncRequest): Promise<SyncResult> {
-    const db = drizzle(this.env.DB)
+  private async applySync(matchId: string, req: SyncRequest, d1: D1Database): Promise<SyncResult> {
+    const db = drizzle(d1)
     const match = await db.select().from(matches).where(eq(matches.id, matchId)).get()
     if (!match) return { ok: false, reason: 'missing' }
-    const stored = await loadEvents(this.env.DB, matchId)
+    const stored = await loadEvents(d1, matchId)
     if (req.expected.count !== match.eventCount || req.expected.last !== match.lastEid)
       return { ok: false, reason: 'conflict', events: stored }
 
@@ -80,13 +82,14 @@ export class MatchRoom extends DurableObject<Env> {
     return { ok: true, head }
   }
 
-  /** Called with /<matchId> once the Worker has checked that the match exists. */
+  /** Called with /<matchId>, plus ?demo for demo matches, once the Worker has checked that the match exists. */
   async fetch(request: Request): Promise<Response> {
     const { 0: client, 1: server } = new WebSocketPair()
     this.ctx.acceptWebSocket(server)
     // Sent after joining, so a ball scored while connecting is never missed.
-    const id = new URL(request.url).pathname.slice(1)
-    const row = await drizzle(this.env.DB)
+    const { pathname, searchParams } = new URL(request.url)
+    const id = pathname.slice(1)
+    const row = await drizzle(this.db(searchParams.has('demo')))
       .select({ count: matches.eventCount, last: matches.lastEid })
       .from(matches)
       .where(eq(matches.id, id))

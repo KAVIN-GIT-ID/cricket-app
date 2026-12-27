@@ -5,6 +5,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import type { Env } from '../env'
 import { sessions, users } from '../schema'
+import { DEMO_PREFIX } from './demo'
 
 /** Viewers see everything. Scorers can also change teams, matches and scores. */
 export type Role = 'viewer' | 'scorer'
@@ -80,7 +81,7 @@ export async function signIn(c: Context<App>, subject: string, name: string, ema
     .onConflictDoUpdate({ target: users.subject, set: { name, email } })
     .returning({ id: users.id, name: users.name })
     .get()
-  const token = hex(crypto.getRandomValues(new Uint8Array(32)))
+  const token = (c.env.demo ? DEMO_PREFIX : '') + hex(crypto.getRandomValues(new Uint8Array(32)))
   await db.batch([
     db.delete(sessions).where(and(eq(sessions.userId, user.id), lt(sessions.expiresAt, now))),
     db.insert(sessions).values({ id: await hash(token), userId: user.id, expiresAt: now + DAYS * 86_400_000 }),
