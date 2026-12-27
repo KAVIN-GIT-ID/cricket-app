@@ -22,7 +22,7 @@ dashboardRoutes.get('/', requireUser, async (c) => {
   ])
   if (!main) return c.json({ team: null, snapshot: null, past: [], played: [] } satisfies DashboardData)
   const squad = await db
-    .select({ id: players.id, name: players.name })
+    .select({ id: players.id, name: players.name, photo: players.photo, profile: players.profile })
     .from(players)
     .where(eq(players.teamId, main.id))
     .orderBy(asc(players.position))

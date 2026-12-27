@@ -16,18 +16,18 @@ export function TeamsPage() {
   return (
     <PageLayout title="Teams" back="/matches">
       {scorer && (
-        <Button block className="mb-6" onClick={() => setEditing('new')}>
+        <Button block className="mb-6 sm:w-auto sm:px-10" onClick={() => setEditing('new')}>
           Add a team
         </Button>
       )}
       <ErrorText>{errorMessage(error)}</ErrorText>
       {isLoading && <Loading what="teams" />}
       {teams?.length === 0 && <p className="text-soft">No teams yet. Add your team and the one you're playing.</p>}
-      <ul className="divide-y divide-line rounded-lg border border-line bg-white empty:hidden">
+      <ul className="card-grid empty:hidden">
         {teams?.map((t) => (
-          <li key={t.id}>
+          <li key={t.id} className="overflow-hidden rounded-lg border border-line bg-white">
             <button
-              className="flex min-h-14 w-full items-center justify-between gap-4 px-4 text-left active:bg-field"
+              className="flex min-h-14 w-full items-center justify-between gap-4 px-4 text-left enabled:hover:bg-field enabled:active:bg-field"
               disabled={!scorer}
               onClick={() => setEditing(t)}
             >

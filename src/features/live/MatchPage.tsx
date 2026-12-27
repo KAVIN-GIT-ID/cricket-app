@@ -6,6 +6,7 @@ import { AppHeader } from '../../components/AppHeader'
 import { ButtonLink } from '../../components/Button'
 import { PageStatus } from '../../components/feedback'
 import { ShareIcon } from '../../components/icons'
+import { useScreen } from '../../components/screen'
 import { Tabs } from '../../components/Tabs'
 import { errorMessage } from '../../services/baseApi'
 import { shareMatch } from '../matches/shareMatch'
@@ -32,6 +33,7 @@ export function MatchPage() {
   const state = useMemo(() => data && replay(data.info, data.events), [data])
   const [picked, setPicked] = useState<View | null>(null)
   const [shared, setShared] = useState('')
+  const wide = useScreen('lg')
 
   const missing = connection === 'deleted' || (!!error && 'status' in error && error.status === 404)
   if (!data || !state || missing)
@@ -83,16 +85,23 @@ export function MatchPage() {
           </span>
         }
       />
-      <main className="mx-auto max-w-2xl pb-8">
-        {view === 'info' && <MatchInfoView info={info} />}
-        {view === 'summary' && <MatchSummaryView info={info} state={state} />}
-        {view === 'card' && (
-          <InningsList info={info} state={state}>
-            {(innings) => <Scorecard info={info} innings={innings} />}
-          </InningsList>
+      <div className="pb-8 lg:wide lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-6 lg:pt-6">
+        <main className="min-w-0">
+          {view === 'info' && <MatchInfoView info={info} />}
+          {view === 'summary' && <MatchSummaryView info={info} state={state} />}
+          {view === 'card' && (
+            <InningsList info={info} state={state} openAll={wide}>
+              {(innings) => <Scorecard info={info} innings={innings} />}
+            </InningsList>
+          )}
+          {view === 'commentary' && <Commentary info={info} state={state} events={data.events} />}
+        </main>
+        {wide && (
+          <aside aria-label="At a glance">
+            {view === 'summary' ? <MatchInfoView info={info} /> : <MatchSummaryView info={info} state={state} />}
+          </aside>
         )}
-        {view === 'commentary' && <Commentary info={info} state={state} events={data.events} />}
-      </main>
+      </div>
     </>
   )
 }

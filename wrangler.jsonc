@@ -23,6 +23,8 @@
       "migrations_dir": "drizzle",
     },
   ],
+  // Player photos. Private: they are only served to signed-in people.
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "new-lions" }],
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "MatchRoom" }] },
   // The free plan only allows SQLite-backed Durable Objects.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MatchRoom"] }],

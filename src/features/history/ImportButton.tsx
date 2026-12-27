@@ -25,7 +25,7 @@ export function ImportButton() {
     }
   }
   return (
-    <div className="mb-6">
+    <div className="mb-6 sm:max-w-md">
       <input
         ref={input}
         type="file"

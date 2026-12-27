@@ -27,7 +27,7 @@ export function PageStatus({
   children?: ReactNode
 }) {
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="wide py-6">
       {error ? (
         <>
           <ErrorText>{error}</ErrorText>

@@ -15,7 +15,7 @@ export function Commentary({ info, state, events }: { info: MatchInfo; state: Ma
   const [filter, setFilter] = useState<Filter>('Full')
   const notes = useMemo(() => commentary(info, events), [info, events])
   return (
-    <div className="pb-20">
+    <div className="pb-20 lg:pb-0">
       <InningsList info={info} state={state}>
         {(innings, n) => (
           <>
@@ -31,7 +31,7 @@ export function Commentary({ info, state, events }: { info: MatchInfo; state: Ma
       <div
         role="group"
         aria-label="Show"
-        className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] mx-auto flex w-fit rounded-xl bg-lamp shadow-lg"
+        className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] mx-auto flex w-fit rounded-xl bg-lamp shadow-lg lg:sticky lg:bottom-6 lg:mt-6"
       >
         {FILTERS.map((f) => (
           <button

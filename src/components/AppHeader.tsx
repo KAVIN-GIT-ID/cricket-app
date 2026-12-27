@@ -16,10 +16,10 @@ export const AppHeader = ({
   tabs?: ReactNode
 }) => (
   <header className="sticky top-0 z-10 pt-[env(safe-area-inset-top)] text-white bg-stadium">
-    <div className="mx-auto max-w-2xl">
-      <div className="flex min-h-16 items-center gap-3 px-4">
+    <div className="wide">
+      <div className="flex min-h-16 items-center gap-3 lg:min-h-20">
         {back && <BackLink to={back} label={backLabel} />}
-        <h1 className="min-w-0 truncate text-lg font-semibold">{title}</h1>
+        <h1 className="min-w-0 truncate text-lg font-semibold lg:text-2xl">{title}</h1>
         <div className="ml-auto flex shrink-0 items-center gap-1">{action}</div>
       </div>
       {tabs}

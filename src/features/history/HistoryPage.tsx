@@ -9,6 +9,7 @@ import { PageLayout } from '../../components/PageLayout'
 import { Tabs } from '../../components/Tabs'
 import { useIsScorer } from '../auth/authApi'
 import { useDashboard } from '../dashboard/dashboardApi'
+import { gameLink } from './gameLink'
 import { ImportButton } from './ImportButton'
 
 type Filter = 'all' | 'won' | 'lost' | 'other'
@@ -45,26 +46,23 @@ export function HistoryPage() {
         label="Find an opponent"
         placeholder="Find an opponent"
         type="search"
-        className="mb-3"
+        className="mb-4 sm:max-w-md"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
       {shown.length === 0 && <p className="mb-6 text-soft">No matches found.</p>}
-      <ul className="mb-4 divide-y divide-line rounded-lg border border-line bg-white empty:hidden">
+      <ul className="mb-4 card-grid empty:hidden">
         {shown.map((g) => (
-          <li key={g.key}>
-            {g.matchId ? (
-              <Link to={`/m/${g.matchId}`} className="block active:bg-field">
-                <Row game={g} teamName={data.team!.name} />
-              </Link>
-            ) : (
+          <li key={g.key} className="overflow-hidden rounded-lg border border-line bg-white">
+            <Link to={gameLink(g)} className="block h-full hover:bg-field active:bg-field">
               <Row game={g} teamName={data.team!.name} />
-            )}
+            </Link>
           </li>
         ))}
       </ul>
       <p className="mb-6 text-sm text-soft">
-        Matches scored in this app open a full scorecard. Results from STUMPS have team scores only.
+        Matches scored in this app open a full scorecard. Older matches from STUMPS have team scores but no player
+        scores.
       </p>
       {scorer && <ImportButton />}
     </PageLayout>
@@ -81,7 +79,7 @@ function Row({ game: g, teamName }: { game: Game; teamName: string }) {
       <Line name={teamName} score={g.us} strong />
       <Line name={g.opponent} score={g.them} />
       <p className="mt-1 text-soft">{g.result || 'Match was not finished'}</p>
-      {g.matchId && <p className="mt-1 font-semibold underline">See full scorecard</p>}
+      <p className="mt-1 font-semibold underline">{g.matchId ? 'See full scorecard' : 'See match details'}</p>
     </div>
   )
 }

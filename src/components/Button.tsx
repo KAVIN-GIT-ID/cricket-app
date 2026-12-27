@@ -3,8 +3,8 @@ import { Link } from 'react-router'
 import { BackIcon } from './icons'
 
 const VARIANTS = {
-  primary: 'bg-board text-white active:bg-board-2',
-  outline: 'border border-line bg-white active:bg-field',
+  primary: 'bg-board text-white hover:bg-board-2 active:bg-board-2',
+  outline: 'border border-line bg-white hover:bg-field active:bg-field',
   danger: 'bg-ball text-white',
   ghost: '',
   onDark: 'border border-white/50 text-white',

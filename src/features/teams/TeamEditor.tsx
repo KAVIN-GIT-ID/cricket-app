@@ -53,7 +53,7 @@ export function TeamEditor({ team, onClose }: { team?: Team; onClose: () => void
             </button>
           )}
         </div>
-        <ol className="space-y-2">
+        <ol className="grid gap-2 sm:grid-cols-2">
           {rows.map((r, i) => (
             <li key={r.key}>
               <TextField

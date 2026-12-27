@@ -11,13 +11,14 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const form = body instanceof FormData
   let res: Response
   try {
     res = await fetch(`/api${path}`, {
       method,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(12_000),
+      headers: body === undefined || form ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined || form ? body : JSON.stringify(body),
+      signal: AbortSignal.timeout(form ? 45_000 : 12_000),
     })
   } catch {
     throw new ApiError(0, 'No connection. Check your internet and try again.')
@@ -29,7 +30,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
 }
 
 export type User = { id: string; name: string; role: 'viewer' | 'scorer'; google: boolean }
-export type Session = { user: User | null; googleClientId: string | null; codeLogin: boolean; devLogin: boolean }
+export type Session = { user: User | null; googleClientId: string | null; codeLogin: boolean }
 export type MatchListItem = {
   id: string
   createdAt: number

@@ -4,10 +4,10 @@ import type { MatchListItem } from '../../services/http'
 
 export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDelete?: () => void }) {
   return (
-    <li className="overflow-hidden rounded-lg border border-line bg-white">
+    <li className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
       <Link
         to={!onDelete || m.summary.status === 'done' ? `/m/${m.id}` : `/m/${m.id}/score`}
-        className="block p-4 active:bg-field"
+        className="block flex-1 p-4 hover:bg-field active:bg-field"
       >
         {m.names.map((name, i) => (
           <span key={i} className="flex justify-between gap-4 text-lg">

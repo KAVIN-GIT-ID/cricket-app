@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { type Dashboard, type Tally, winRate } from '../../../shared/stats'
+import { Avatar } from '../../components/Avatar'
 import { Button } from '../../components/Button'
 import { PageStatus } from '../../components/feedback'
 import { FigureList } from '../../components/FigureList'
@@ -9,6 +10,7 @@ import { OutcomeBadge } from '../../components/OutcomeBadge'
 import { PageLayout } from '../../components/PageLayout'
 import { Section } from '../../components/Section'
 import { StatsTable } from '../../components/StatsTable'
+import { AccountButton } from '../auth/AccountDetails'
 import { useIsScorer } from '../auth/authApi'
 import { ImportButton } from '../history/ImportButton'
 import { boardById, rank } from '../players/boards'
@@ -39,10 +41,13 @@ export function TeamPage() {
   const { overall, scored, conceded, toss } = stats
   return (
     <>
-      <header className="px-4 pt-6 pb-5 text-white bg-stadium">
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-4xl font-semibold">{data.team.name}</h1>
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <header className="pt-[calc(1.5rem+env(safe-area-inset-top))] pb-5 text-white bg-stadium lg:py-10">
+        <div className="wide lg:flex lg:items-end lg:justify-between lg:gap-10">
+          <div className="flex items-start justify-between gap-3">
+            <h1 className="text-4xl font-semibold lg:text-6xl">{data.team.name}</h1>
+            <AccountButton className="-mr-2 lg:hidden" />
+          </div>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4 lg:mt-0 lg:gap-12">
             <p>
               <span className="text-6xl leading-none font-semibold tabular-nums">{percent(winRate(overall))}</span>
               <span className="mt-1 block text-chalk">
@@ -63,19 +68,25 @@ export function TeamPage() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-2xl px-4 pt-6 pb-8">
+      <main className="wide pt-6 pb-8 lg:pt-8">
         <Section title="Leaders">
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line">
+          <ul className="grid grid-cols-2 gap-3 lg:gap-4 xl:grid-cols-4">
             {LEADERS.map(({ id, title }) => {
               const board = boardById(id)
               const [best] = rank(stats.players, board)
               return (
-                <li key={id} className="bg-white">
+                <li key={id} className="min-w-0">
                   {best && (
-                    <Link to={`/players/${best.id}`} className="block h-full p-3 active:bg-field">
-                      <span className="block text-sm text-soft">{title}</span>
-                      <span className="text-3xl font-semibold tabular-nums">{board.text(best.totals)}</span>
-                      <span className="block font-semibold">{best.name}</span>
+                    <Link
+                      to={`/players/${best.id}`}
+                      className="flex h-full flex-col gap-3 rounded-xl border border-line bg-white p-4 hover:bg-field active:bg-field sm:flex-row sm:items-center sm:gap-4"
+                    >
+                      <Avatar player={best} size="lg" />
+                      <span className="min-w-0">
+                        <span className="block text-sm text-soft">{title}</span>
+                        <span className="block text-3xl font-semibold tabular-nums">{board.text(best.totals)}</span>
+                        <span className="block truncate font-semibold">{best.name}</span>
+                      </span>
                     </Link>
                   )}
                 </li>
@@ -83,49 +94,57 @@ export function TeamPage() {
             })}
           </ul>
         </Section>
-        <Section title="Last 15 scores" note="Tap a match for details">
-          <ScoreChart games={stats.games} teamName={data.team.name} />
-        </Section>
-        <Section title="Batting first or chasing">
-          <SplitRow label="Batting first" tally={stats.battingFirst} />
-          <SplitRow label="Chasing" tally={stats.chasing} />
-        </Section>
-        <Section title="Scores and toss">
-          <FigureList
-            items={[
-              { label: 'Highest', value: scored?.high ?? '–' },
-              { label: 'Lowest', value: scored?.low ?? '–' },
-              { label: 'Most conceded', value: conceded?.high ?? '–' },
-              { label: 'Tosses won', value: `${toss.won}/${toss.matches}` },
-              { label: 'Chose to bat', value: toss.batFirst },
-              { label: 'Chose to bowl', value: toss.bowlFirst },
-            ]}
-          />
-        </Section>
-        <Section title="Month by month" note="One block is one match">
-          <MonthChart months={stats.months} />
-        </Section>
-        <Opponents list={stats.opponents} />
-        {stats.partnerships.length > 0 && (
-          <Section
-            title="Best partnerships"
-            note={data.snapshot ? `From STUMPS, up to ${dayText(data.snapshot.asOf)}` : undefined}
-          >
-            <ol className="divide-y divide-line rounded-lg border border-line bg-white">
-              {stats.partnerships.slice(0, 5).map((p, n) => (
-                <li key={n} className="flex items-center justify-between gap-3 px-4 py-3">
-                  <span>
-                    <b>{p.names[0]}</b> {p.runs[0]}, <b>{p.names[1]}</b> {p.runs[1]}
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <b className="text-xl font-semibold tabular-nums">{p.total}</b>{' '}
-                    <span className="text-sm text-soft">({p.balls} balls)</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+        <div className="grid gap-x-8 lg:grid-cols-2">
+          <Section title="Last 15 scores" note="Pick a match to see its result">
+            <ScoreChart games={stats.games} teamName={data.team.name} />
           </Section>
-        )}
+          <Section title="Month by month" note="One block is one match">
+            <MonthChart months={stats.months} />
+          </Section>
+        </div>
+        <div className="grid gap-x-8 lg:grid-cols-2 2xl:grid-cols-3">
+          <div className="min-w-0">
+            <Section title="Batting first or chasing">
+              <div className="rounded-lg border border-line bg-white px-4 pt-4 pb-1">
+                <SplitRow label="Batting first" tally={stats.battingFirst} />
+                <SplitRow label="Chasing" tally={stats.chasing} />
+              </div>
+            </Section>
+            <Section title="Scores and toss">
+              <FigureList
+                items={[
+                  { label: 'Highest', value: scored?.high ?? '–' },
+                  { label: 'Lowest', value: scored?.low ?? '–' },
+                  { label: 'Most conceded', value: conceded?.high ?? '–' },
+                  { label: 'Tosses won', value: `${toss.won}/${toss.matches}` },
+                  { label: 'Chose to bat', value: toss.batFirst },
+                  { label: 'Chose to bowl', value: toss.bowlFirst },
+                ]}
+              />
+            </Section>
+          </div>
+          <Opponents list={stats.opponents} />
+          {stats.partnerships.length > 0 && (
+            <Section
+              title="Best partnerships"
+              note={data.snapshot ? `From STUMPS, up to ${dayText(data.snapshot.asOf)}` : undefined}
+            >
+              <ol className="divide-y divide-line rounded-lg border border-line bg-white">
+                {stats.partnerships.slice(0, 5).map((p, n) => (
+                  <li key={n} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <span>
+                      <b>{p.names[0]}</b> {p.runs[0]}, <b>{p.names[1]}</b> {p.runs[1]}
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <b className="text-xl font-semibold tabular-nums">{p.total}</b>{' '}
+                      <span className="text-sm text-soft">({p.balls} balls)</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Section>
+          )}
+        </div>
       </main>
     </>
   )

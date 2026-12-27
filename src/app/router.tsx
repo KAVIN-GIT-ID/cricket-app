@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import { RequireAuth, RequireScorer } from '../features/auth/RequireAuth'
-import { MemberLayout } from './MemberLayout'
+import { FocusLayout, MemberLayout } from './AppLayout'
 import { NotFound, RouteError } from './RouteError'
 import { RootLayout } from './RootLayout'
 
@@ -11,7 +11,12 @@ export const router = createBrowserRouter([
     ErrorBoundary: RouteError,
     HydrateFallback: () => null,
     children: [
-      { path: 'm/:id', lazy: async () => ({ Component: (await import('../features/live/MatchPage')).MatchPage }) },
+      {
+        Component: FocusLayout,
+        children: [
+          { path: 'm/:id', lazy: async () => ({ Component: (await import('../features/live/MatchPage')).MatchPage }) },
+        ],
+      },
       {
         Component: RequireAuth,
         children: [
@@ -27,12 +32,20 @@ export const router = createBrowserRouter([
                 lazy: async () => ({ Component: (await import('../features/players/PlayersPage')).PlayersPage }),
               },
               {
+                path: 'players/compare',
+                lazy: async () => ({ Component: (await import('../features/players/ComparePage')).ComparePage }),
+              },
+              {
                 path: 'players/:id',
                 lazy: async () => ({ Component: (await import('../features/players/PlayerPage')).PlayerPage }),
               },
               {
                 path: 'results',
                 lazy: async () => ({ Component: (await import('../features/history/HistoryPage')).HistoryPage }),
+              },
+              {
+                path: 'results/:key',
+                lazy: async () => ({ Component: (await import('../features/history/ResultPage')).ResultPage }),
               },
               {
                 path: 'matches',
@@ -45,15 +58,20 @@ export const router = createBrowserRouter([
             ],
           },
           {
-            Component: RequireScorer,
+            Component: FocusLayout,
             children: [
               {
-                path: 'new',
-                lazy: async () => ({ Component: (await import('../features/matches/NewMatchPage')).NewMatchPage }),
-              },
-              {
-                path: 'm/:id/score',
-                lazy: async () => ({ Component: (await import('../features/scoring/ScorePage')).ScorePage }),
+                Component: RequireScorer,
+                children: [
+                  {
+                    path: 'new',
+                    lazy: async () => ({ Component: (await import('../features/matches/NewMatchPage')).NewMatchPage }),
+                  },
+                  {
+                    path: 'm/:id/score',
+                    lazy: async () => ({ Component: (await import('../features/scoring/ScorePage')).ScorePage }),
+                  },
+                ],
               },
             ],
           },

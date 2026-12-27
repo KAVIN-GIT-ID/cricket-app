@@ -29,7 +29,7 @@ export function ScoringPad({ info, innings, add }: { info: MatchInfo; innings: I
         ? 'Runs taken without hitting the ball'
         : 'Tap the runs scored'
   const plate =
-    'font-semibold grid h-16 place-items-center rounded-md text-3xl active:scale-97 disabled:opacity-35 motion-reduce:active:scale-100'
+    'font-semibold grid h-16 lg:h-20 place-items-center rounded-md text-3xl active:scale-97 disabled:opacity-35 motion-reduce:active:scale-100'
   return (
     <>
       <div className="grid grid-cols-4 gap-2" role="group" aria-label="Extras">

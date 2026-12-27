@@ -20,11 +20,16 @@ export function TextField({
   )
 }
 
-export function SelectField({ label, className = '', ...rest }: { label: string } & ComponentProps<'select'>) {
+export function SelectField({
+  label,
+  hideLabel,
+  className = '',
+  ...rest
+}: { label: string; hideLabel?: boolean } & ComponentProps<'select'>) {
   const id = useId()
   return (
     <div className={className}>
-      <label htmlFor={id} className={LABEL}>
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : LABEL}>
         {label}
       </label>
       <select id={id} className={FIELD} {...rest} />

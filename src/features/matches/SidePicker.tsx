@@ -29,7 +29,7 @@ export function SidePicker({ label, teams, team, takenId, playing, onTeam, onPla
           <summary className="min-h-11 content-center text-soft">
             <b className="text-ink">{playing.length} playing</b> of {team.players.length}. Tick today's players
           </summary>
-          <div className="grid grid-cols-2 gap-x-3 rounded-lg border border-line bg-white p-3">
+          <div className="grid grid-cols-2 gap-x-3 rounded-lg border border-line bg-white p-3 xl:grid-cols-3">
             {team.players.map((p) => (
               <CheckField key={p.id} label={p.name} checked={playing.includes(p.id)} onChange={() => toggle(p.id)} />
             ))}

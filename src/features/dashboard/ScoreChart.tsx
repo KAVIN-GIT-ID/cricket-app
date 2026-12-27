@@ -2,9 +2,8 @@ import { useState } from 'react'
 import type { Game } from '../../../shared/stats'
 import { dayText } from '../../components/format'
 import { Legend } from '../../components/Legend'
+import { useWidth } from '../../components/screen'
 
-const W = 360
-const H = 190
 const LEFT = 30
 const TOP = 8
 const BOTTOM = 10
@@ -16,11 +15,13 @@ export function ScoreChart({ games, teamName }: { games: Game[]; teamName: strin
     .slice(0, 15)
     .toReversed()
   const [picked, setPicked] = useState(shown.length - 1)
+  const [box, W] = useWidth(360)
+  const H = W > 500 ? 280 : 190
   if (shown.length < 2) return <p className="text-soft">The chart appears after two finished matches.</p>
   const top = Math.ceil(Math.max(...shown.flatMap((g) => [g.us!.runs, g.them!.runs])) / 50) * 50
   const y = (runs: number) => TOP + (H - TOP - BOTTOM) * (1 - runs / top)
   const step = (W - LEFT) / shown.length
-  const thick = Math.min(9, step / 2 - 2)
+  const thick = Math.min(18, step / 2 - 2)
   /** Rounded at the value end, flat on the zero line. */
   const bar = (x: number, runs: number) => {
     const r = Math.min(3, y(0) - y(runs))
@@ -28,7 +29,7 @@ export function ScoreChart({ games, teamName }: { games: Game[]; teamName: strin
   }
   const active = shown[picked] ?? shown.at(-1)!
   return (
-    <figure>
+    <figure ref={box}>
       <Legend
         items={[
           { label: teamName, className: 'bg-ours' },
@@ -37,14 +38,15 @@ export function ScoreChart({ games, teamName }: { games: Game[]; teamName: strin
       />
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full rounded-lg border border-line bg-white"
+        height={H}
+        className="block w-full rounded-lg border border-line bg-white"
         role="group"
         aria-label={`Scores in the last ${shown.length} matches`}
       >
         {Array.from({ length: top / 50 + 1 }, (_, n) => n * 50).map((runs) => (
           <g key={runs}>
             <line x1={LEFT} x2={W - 4} y1={y(runs)} y2={y(runs)} className="stroke-line" />
-            <text x={LEFT - 5} y={y(runs) + 3.5} textAnchor="end" className="fill-soft text-[10px]">
+            <text x={LEFT - 5} y={y(runs) + 4} textAnchor="end" className="fill-soft text-xs">
               {runs}
             </text>
           </g>

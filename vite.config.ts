@@ -28,7 +28,19 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}', '**/outfit*-latin-[0-9]*.woff2'],
+        // Each photo version has its own address, so a saved copy is never out of date.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/api/photos/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos',
+              expiration: { maxEntries: 150 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp}', '**/outfit*-latin-[0-9]*.woff2'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//, /^\/privacy/, /^\/\.well-known\//],
       },

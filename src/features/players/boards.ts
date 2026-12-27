@@ -118,6 +118,41 @@ export const BOARDS: Board[] = [
   },
 ]
 
+/** Figures shown beside a ranking. They are not rankings themselves. */
+export type Fact = { full: string; text: (t: Totals) => string }
+const FACT = {
+  matches: { full: 'Matches', text: (t) => String(t.matches) },
+  inns: { full: 'Innings', text: (t) => String(t.inns) },
+  bowlInns: { full: 'Innings', text: (t) => String(t.bowlInns) },
+  bat: { full: 'Batting', text: (t) => decimal(t.batPoints) },
+  bowl: { full: 'Bowling', text: (t) => String(bowlPoints(t)) },
+  field: { full: 'Fielding', text: (t) => String(fieldPoints(t)) },
+} satisfies Record<string, Fact>
+
+export const GROUP_FACTS: Record<Group, Fact[]> = {
+  bat: [FACT.matches, FACT.inns],
+  bowl: [FACT.matches, FACT.bowlInns],
+  field: [FACT.matches],
+  mvp: [FACT.matches, FACT.bat, FACT.bowl, FACT.field],
+}
+const SHOWN: Record<Group, string[]> = {
+  bat: ['runs', 'batAvg', 'batSr'],
+  bowl: ['wickets', 'economy', 'bowlAvg'],
+  field: ['catches', 'runouts'],
+  mvp: [],
+}
+/** Up to three figures for a card, leaving out the one it is ranked by. */
+export const factsFor = (board: Board): Fact[] =>
+  board.group === 'mvp'
+    ? [FACT.bat, FACT.bowl, FACT.field]
+    : [
+        FACT.matches,
+        ...SHOWN[board.group]
+          .filter((id) => id !== board.id)
+          .slice(0, 2)
+          .map((id) => ({ full: boardById(id).label, text: boardById(id).text })),
+      ]
+
 export function rank<P extends { totals: Totals }>(players: P[], b: Board): P[] {
   return players
     .filter((p) =>

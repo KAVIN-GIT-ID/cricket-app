@@ -3,6 +3,7 @@ import { drizzle } from 'drizzle-orm/d1'
 import { Hono } from 'hono'
 import { type App, requireScorer, requireUser } from '../lib/auth'
 import { bad, text } from '../lib/input'
+import { removePhotos } from '../lib/photos'
 import { players, teamStats, teams } from '../schema'
 
 export const MAX_TEAMS = 50
@@ -57,9 +58,8 @@ teamRoutes.put('/:id', requireScorer, async (c) => {
   const id = c.req.param('id')
   const mine = eq(teams.id, id)
   if (!(await db.select({ id: teams.id }).from(teams).where(mine).get())) return c.notFound()
-  const known = new Set(
-    (await db.select({ id: players.id }).from(players).where(eq(players.teamId, id))).map((p) => p.id),
-  )
+  const before = await db.select({ id: players.id, photo: players.photo }).from(players).where(eq(players.teamId, id))
+  const known = new Set(before.map((p) => p.id))
   // Existing players keep their id; an id from another team is ignored.
   const squad = input.players.map((p) => {
     const keep = p.id && known.delete(p.id) ? p.id : null
@@ -74,6 +74,10 @@ teamRoutes.put('/:id', requireScorer, async (c) => {
         : db.update(players).set({ name: p.name, position }).where(eq(players.id, p.id)),
     ),
   ])
+  await removePhotos(
+    c,
+    before.filter((p) => known.has(p.id)),
+  )
   return c.json({ id, name: input.name, players: squad.map(({ id, name }) => ({ id, name })) })
 })
 
@@ -84,8 +88,12 @@ teamRoutes.delete('/:id', requireScorer, async (c) => {
     .where(eq(teamStats.teamId, c.req.param('id')))
     .get()
   if (main) return bad('This is your main team, so it cannot be deleted')
-  await drizzle(c.env.DB)
-    .delete(teams)
-    .where(eq(teams.id, c.req.param('id')))
+  const db = drizzle(c.env.DB)
+  const id = c.req.param('id')
+  const [squad] = await db.batch([
+    db.select({ id: players.id, photo: players.photo }).from(players).where(eq(players.teamId, id)),
+    db.delete(teams).where(eq(teams.id, id)),
+  ])
+  await removePhotos(c, squad)
   return c.json({ ok: true })
 })

@@ -12,6 +12,7 @@ import {
 import type { PastMatch } from '../../shared/types'
 import { type App, requireScorer } from '../lib/auth'
 import { bad, text } from '../lib/input'
+import { parseProfile } from '../lib/profile'
 import { pastMatches, players, teams, teamStats } from '../schema'
 import { MAX_PLAYERS, MAX_TEAMS } from './teams'
 
@@ -39,6 +40,8 @@ function parsePast(raw: unknown): PastMatch {
     tournament: optional(r.tournament, 'Tournament'),
     result: optional(r.result, 'Result'),
     finished: r.finished === true,
+    ...(r.sourceId ? { sourceId: text(r.sourceId, 'Match id') } : {}),
+    ...(r.time ? { time: text(r.time, 'Start time', 5) } : {}),
     ...(typeof r.battedFirst === 'boolean' ? { battedFirst: r.battedFirst } : {}),
   }
 }
@@ -95,6 +98,11 @@ historyRoutes.post('/import', requireScorer, async (c) => {
   if (!Array.isArray(body?.team?.players) || !Array.isArray(body.matches)) return bad('This is not an import file')
   if (body.matches.length > MAX_IMPORT) bad(`Import up to ${MAX_IMPORT} matches at a time`)
   const names = [...new Set(body.team.players.map((p: { name?: unknown } | null) => text(p?.name, 'Player name')))]
+  const profiles = new Map(
+    body.team.players.flatMap((p: { name?: unknown; profile?: unknown } | null) =>
+      p?.profile ? [[text(p.name, 'Player name').toLowerCase(), parseProfile(p.profile)] as const] : [],
+    ),
+  )
   const past = body.matches.map(parsePast)
   const stats = body.stats ? parseSnapshot(body.stats) : null
 
@@ -127,6 +135,10 @@ historyRoutes.post('/import', requireScorer, async (c) => {
   await db.batch([
     db.insert(teams).values({ id: teamId, ownerId, name: teamName, createdAt: Date.now() }).onConflictDoNothing(),
     ...added.map((p) => db.insert(players).values({ ...p, teamId })),
+    ...[...profiles].flatMap(([name, profile]) => {
+      const id = byName.get(name)
+      return id ? [db.update(players).set({ profile }).where(eq(players.id, id))] : []
+    }),
     db
       .insert(teamStats)
       .values({ id: 'main', teamId, snapshot })

@@ -52,64 +52,69 @@ export function NewMatchPage() {
   return (
     <PageLayout title="New match" back="/matches">
       <form onSubmit={submit}>
-        {([0, 1] as const).map((n) => (
-          <SidePicker
-            key={n}
-            label={n === 0 ? 'First team' : 'Second team'}
-            teams={teams}
-            team={[a, b][n]}
-            takenId={[a, b][1 - n]?.id}
-            playing={playing([a, b][n])}
-            onPlaying={(ids) => setLineups({ ...lineups, [picked[n]]: ids })}
-            onTeam={(id) => {
-              setChosen(n === 0 ? [id, picked[1]] : [picked[0], id])
-              setToss(null)
-            }}
+        <div className="grid gap-x-8 md:grid-cols-2">
+          {([0, 1] as const).map((n) => (
+            <SidePicker
+              key={n}
+              label={n === 0 ? 'First team' : 'Second team'}
+              teams={teams}
+              team={[a, b][n]}
+              takenId={[a, b][1 - n]?.id}
+              playing={playing([a, b][n])}
+              onPlaying={(ids) => setLineups({ ...lineups, [picked[n]]: ids })}
+              onTeam={(id) => {
+                setChosen(n === 0 ? [id, picked[1]] : [picked[0], id])
+                setToss(null)
+              }}
+            />
+          ))}
+        </div>
+        <div className="grid gap-x-8 md:grid-cols-2 xl:grid-cols-4">
+          <TextField
+            label="Overs per side"
+            className="mb-5 max-w-32"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={50}
+            required
+            value={overs}
+            onChange={(e) => setOvers(e.target.value)}
           />
-        ))}
-        <TextField
-          label="Overs per side"
-          className="mb-5 max-w-32"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={50}
-          required
-          value={overs}
-          onChange={(e) => setOvers(e.target.value)}
-        />
-        {a && b && (
-          <>
-            <ChoiceField
-              label="Who won the toss?"
-              value={toss}
-              onChange={setToss}
-              options={[
-                { value: '0', label: a.name },
-                { value: '1', label: b.name },
-              ]}
-            />
-            <ChoiceField
-              label="They chose to"
-              value={choice}
-              onChange={setChoice}
-              options={[
-                { value: 'bat', label: 'Bat first' },
-                { value: 'bowl', label: 'Bowl first' },
-              ]}
-            />
-          </>
-        )}
-        <CheckField
-          label="Free hit after a no-ball"
-          className="mb-5"
-          checked={freeHit}
-          onChange={(e) => setFreeHit(e.target.checked)}
-        />
+          {a && b && (
+            <>
+              <ChoiceField
+                label="Who won the toss?"
+                value={toss}
+                onChange={setToss}
+                options={[
+                  { value: '0', label: a.name },
+                  { value: '1', label: b.name },
+                ]}
+              />
+              <ChoiceField
+                label="They chose to"
+                value={choice}
+                onChange={setChoice}
+                options={[
+                  { value: 'bat', label: 'Bat first' },
+                  { value: 'bowl', label: 'Bowl first' },
+                ]}
+              />
+            </>
+          )}
+          <CheckField
+            label="Free hit after a no-ball"
+            className="mb-5 xl:mt-6"
+            checked={freeHit}
+            onChange={(e) => setFreeHit(e.target.checked)}
+          />
+        </div>
         <ErrorText>{errorMessage(error ?? creating.error)}</ErrorText>
         <Button
           type="submit"
           block
+          className="sm:w-auto sm:px-10"
           disabled={playing(a).length < 2 || playing(b).length < 2 || !toss || !choice || creating.isLoading}
         >
           {creating.isLoading ? 'Creating…' : 'Start match'}

@@ -1,5 +1,5 @@
 import type { MatchState } from './scoring'
-import type { MatchSetup, PastMatch } from './types'
+import type { MatchSetup, PastMatch, PlayerProfile } from './types'
 
 /** Plain counts only. Averages and rates are worked out when shown, so counts from different matches can be added. */
 export type Totals = {
@@ -66,7 +66,7 @@ export type PlayedMatch = {
 }
 
 export type DashboardData = {
-  team: { id: string; name: string; players: { id: string; name: string }[] } | null
+  team: { id: string; name: string; players: { id: string; name: string; photo?: string | null; profile?: PlayerProfile | null }[] } | null
   snapshot: StatsSnapshot | null
   past: PastMatch[]
   played: PlayedMatch[]
@@ -221,11 +221,20 @@ export type Game = {
   result: string
   /** Set for matches scored in this app, which have a full scorecard. */
   matchId?: string
+  /** Set for older matches: what the other app showed. Overs are ours, then theirs. */
+  past?: Pick<PastMatch, 'stage' | 'format' | 'ground' | 'tournament' | 'time'> & { overs: [string, string] }
 }
 
 const parseScore = (s: string): Score | null => {
   const m = /^(\d+)\/(\d+)/.exec(s)
   return m ? { runs: Number(m[1]), wickets: Number(m[2]) } : null
+}
+
+const parseOvers = (s: string) => /\((\d+(?:\.\d)?)\)/.exec(s)?.[1] ?? ''
+/** "14.3" is fourteen overs and three balls, so 14.5 overs. */
+export const oversOf = (text: string) => {
+  const [overs, balls = 0] = text.split('.').map(Number)
+  return overs + balls / 6
 }
 
 export function pastOutcome(m: PastMatch, teamName: string): Outcome {
@@ -249,6 +258,14 @@ function pastGame(m: PastMatch, teamName: string, n: number): Game {
     outcome,
     battedFirst: m.battedFirst ?? (byRuns ? outcome === 'won' : byWickets ? outcome === 'lost' : null),
     result: m.result,
+    past: {
+      stage: m.stage,
+      format: m.format,
+      ground: m.ground,
+      tournament: m.tournament,
+      time: m.time,
+      overs: [parseOvers(m.sides[ours].score), parseOvers(m.sides[1 - ours].score)],
+    },
   }
 }
 
@@ -286,7 +303,7 @@ const range = (values: (number | undefined)[]) => {
   return known.length ? { high: Math.max(...known), low: Math.min(...known) } : null
 }
 
-export type PlayerStats = { id: string; name: string; totals: Totals; form: Form }
+export type PlayerStats = { id: string; name: string; photo: string | null; profile: PlayerProfile | null; totals: Totals; form: Form }
 
 export function buildDashboard({ team, snapshot, past, played }: DashboardData) {
   const recent = played.toSorted((a, b) => b.playedOn.localeCompare(a.playedOn))
@@ -295,13 +312,15 @@ export function buildDashboard({ team, snapshot, past, played }: DashboardData) 
   )
   const decided = games.filter((g) => g.outcome !== 'none')
 
-  const players: PlayerStats[] = (team?.players ?? []).map(({ id, name }) => {
+  const players: PlayerStats[] = (team?.players ?? []).map(({ id, name, photo, profile }) => {
     const old = snapshot?.players[id]
     const mine = recent.flatMap((m) => m.stats.players[id] ?? [])
     const form = (k: keyof Form) => [...mine.flatMap((r) => r.form[k]), ...(old?.form[k] ?? [])].slice(0, FORM_LENGTH)
     return {
       id,
       name,
+      photo: photo ?? null,
+      profile: profile ?? null,
       totals: mine.reduce((sum, r) => addTotals(sum, r.totals), old?.totals ?? emptyTotals()),
       form: { bat: form('bat'), bowl: form('bowl') },
     }
@@ -336,6 +355,14 @@ export function buildDashboard({ team, snapshot, past, played }: DashboardData) 
       ...tally(decided.filter((g) => g.playedOn.startsWith(month))),
     })),
   }
+}
+
+export const RATING_MATCHES = 5
+/** MVP points per match, out of 100, where 100 is the best in the team. Null until there are enough matches to be fair. */
+export function powerRating(player: PlayerStats, players: PlayerStats[]): number | null {
+  const perMatch = (p: PlayerStats) => (p.totals.matches >= RATING_MATCHES ? mvpPoints(p.totals) / p.totals.matches : 0)
+  const best = Math.max(...players.map(perMatch))
+  return player.totals.matches >= RATING_MATCHES && best > 0 ? Math.round((perMatch(player) / best) * 100) : null
 }
 export type Dashboard = ReturnType<typeof buildDashboard>
 

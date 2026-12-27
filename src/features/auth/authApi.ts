@@ -1,5 +1,6 @@
 import { baseApi, clearOfflineCopies } from '../../services/baseApi'
 import type { Session, User } from '../../services/http'
+import { forgetRecentAccount } from './recentAccount'
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
@@ -8,22 +9,20 @@ export const authApi = baseApi.injectEndpoints({
       extraOptions: { offline: true },
       providesTags: ['Session'],
     }),
-    signIn: b.mutation<
-      User,
-      { provider: 'google'; credential: string } | { provider: 'code'; code: string } | { provider: 'dev' }
-    >({
+    signIn: b.mutation<User, { provider: 'google'; credential: string } | { provider: 'code'; code: string }>({
       query: ({ provider, ...body }) => ({ url: `/auth/${provider}`, method: 'POST', body }),
       invalidatesTags: ['Session', 'Teams', 'Matches', 'Dashboard'],
     }),
     /** `forget` also deletes the name and email that came from Google. */
     signOut: b.mutation<unknown, { forget?: boolean }>({
       query: ({ forget }) => ({ url: forget ? '/auth/forget' : '/auth/logout', method: 'POST', body: {} }),
-      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+      async onQueryStarted({ forget }, { dispatch, queryFulfilled }) {
         await queryFulfilled
           .catch(() => null)
           .then((done) => {
             if (!done) return
             clearOfflineCopies()
+            if (forget) forgetRecentAccount()
             dispatch(baseApi.util.resetApiState())
           })
       },

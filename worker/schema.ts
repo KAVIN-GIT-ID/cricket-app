@@ -1,10 +1,10 @@
 import { index, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 import type { MatchStats, StatsSnapshot } from '../shared/stats'
-import type { EventBody, MatchSetup, MatchSummary, PastMatch } from '../shared/types'
+import type { EventBody, MatchSetup, MatchSummary, PastMatch, PlayerProfile } from '../shared/types'
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
-  /** How they signed in: a Google account id, 'code:<hash>' for a team code, or 'dev'. */
+  /** How they signed in: a Google account id or 'code:<hash>' for a team code. */
   subject: text('google_sub').notNull().unique(),
   email: text('email').notNull().default(''),
   name: text('name').notNull(),
@@ -46,6 +46,9 @@ export const players = sqliteTable(
       .references(() => teams.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
     position: integer('position').notNull(),
+    /** Version of the stored picture, or null without one. The files are in R2: see lib/photos.ts. */
+    photo: text('photo'),
+    profile: text('profile', { mode: 'json' }).$type<PlayerProfile>(),
   },
   (t) => [index('players_team').on(t.teamId)],
 )

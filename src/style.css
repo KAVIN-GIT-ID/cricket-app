@@ -11,6 +11,7 @@
   --color-line: #dde0e6;
   --color-board: #1f4396;
   --color-board-2: #17336f;
+  --color-board-3: #14204c;
   --color-chalk: #d3ddf6;
   --color-name: #0b3f8a;
   --color-total: #e6f0fe;
@@ -29,6 +30,16 @@
     radial-gradient(circle at 105% -40%, rgb(12 18 48 / 0.35) 0 45%, transparent 45.3%),
     radial-gradient(circle at 100% -10%, rgb(12 18 48 / 0.2) 0 60%, transparent 60.3%),
     linear-gradient(120deg, #3f61b8, #26336b 85%);
+}
+
+/* Page width: edge to edge with room to breathe, and a limit only on very large screens. */
+@utility wide {
+  @apply mx-auto w-full max-w-[120rem] px-4 sm:px-6 lg:px-8;
+}
+
+/* Cards side by side, as many as fit. */
+@utility card-grid {
+  @apply grid gap-3 md:grid-cols-2 lg:gap-4 xl:grid-cols-3 2xl:grid-cols-4;
 }
 
 @layer base {

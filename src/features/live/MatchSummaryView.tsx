@@ -9,7 +9,7 @@ import { Scoreboard } from './Scoreboard'
 export function MatchSummaryView({ info, state }: { info: MatchInfo; state: MatchState }) {
   const live = state.innings.at(-1)?.closed === false
   return (
-    <>
+    <div className="lg:space-y-4">
       {live && <Scoreboard info={info} state={state} />}
       <InningsList info={info} state={state}>
         {(i) => (
@@ -35,6 +35,6 @@ export function MatchSummaryView({ info, state }: { info: MatchInfo; state: Matc
           </div>
         )}
       </InningsList>
-    </>
+    </div>
   )
 }

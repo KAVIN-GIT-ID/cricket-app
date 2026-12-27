@@ -6,7 +6,7 @@ Team statistics, results and ball-by-ball live scoring for one team. Runs on Clo
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars   # test login and codes, localhost only
+cp .dev.vars.example .dev.vars   # team codes for localhost
 npm run db:local
 npm run dev
 ```

@@ -12,7 +12,7 @@ export function CodeForm({ busy, onSubmit }: { busy: boolean; onSubmit: (code: s
     <form onSubmit={submit}>
       <TextField
         label="Team code"
-        className="mb-3 [&_input]:text-ink"
+        className="mb-3"
         required
         maxLength={40}
         autoComplete="current-password"

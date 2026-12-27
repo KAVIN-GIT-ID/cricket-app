@@ -10,6 +10,7 @@ const PREFIX = 'offline:'
 
 export function clearOfflineCopies() {
   for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX)) localStorage.removeItem(key)
+  if ('caches' in window) void caches.delete('photos')
 }
 
 const baseQuery: BaseQueryFn<QueryArgs, unknown, QueryError, Extra> = async (args, _api, extra) => {

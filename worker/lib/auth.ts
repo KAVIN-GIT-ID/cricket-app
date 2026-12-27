@@ -31,7 +31,6 @@ const listed = (list = '', email: string) =>
 /** Asked on every request, so changing a code or removing an email takes effect at once. */
 async function roleOf(c: Context<App>, subject: string, email: string): Promise<Role | null> {
   const { SCORER_CODE, TEAM_CODE, ALLOWED_EMAILS } = c.env
-  if (subject === 'dev') return devLoginAllowed(c) ? 'scorer' : null
   if (subject.startsWith('code:')) {
     if (SCORER_CODE && subject === (await codeSubject(SCORER_CODE))) return 'scorer'
     if (TEAM_CODE && subject === (await codeSubject(TEAM_CODE))) return 'viewer'
@@ -123,7 +122,3 @@ export async function verifyGoogle(credential: string, clientId: string) {
   const name = typeof payload.name === 'string' ? payload.name.slice(0, 80) : 'Scorer'
   return { sub: payload.sub, email: payload.email, name }
 }
-
-/** Needs both the local-only variable and a localhost address, so it cannot work once deployed. */
-export const devLoginAllowed = (c: Context<App>) =>
-  c.env.DEV_LOGIN === '1' && ['localhost', '127.0.0.1'].includes(new URL(c.req.url).hostname)

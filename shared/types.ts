@@ -1,5 +1,48 @@
 import type { StatsSnapshot } from './stats'
 
+/** What another app knows about a player. Career figures cover every team they have played for. */
+export type PlayerProfile = {
+  jersey: string
+  role: string
+  bats: string
+  bowls: string
+  career: Career | null
+}
+export type Career = {
+  asOf: string
+  awards: number
+  formats: CareerFormat[]
+  years: CareerYear[]
+  bestBatting: { team: string; runs: number; strikeRate: number }[]
+  bestBowling: { team: string; wickets: number; economy: number }[]
+  teams: string[]
+  tournaments: string[]
+}
+export type CareerFormat = {
+  name: string
+  matches: number
+  innings: number
+  runs: number
+  average: number | null
+  strikeRate: number | null
+  high: string
+  bowlInnings: number
+  wickets: number
+  bowlAverage: number | null
+  economy: number | null
+  best: string
+  catches: number
+}
+export type CareerYear = {
+  year: string
+  runs: number
+  average: number | null
+  high: string
+  wickets: number
+  bowlAverage: number | null
+  best: string
+}
+
 export type Player = { id: string; name: string }
 export type Side = { id: string; name: string; players: Player[] }
 
@@ -65,11 +108,15 @@ export type PastMatch = {
   result: string
   /** Only needed when the result does not make it clear. */
   battedFirst?: boolean
+  /** The match's id in the other app, for asking it for more later. */
+  sourceId?: string
+  /** Local start time, such as 09:21. */
+  time?: string
 }
 
 export type ImportFile = {
   source: string
-  team: { name: string; players: { name: string }[] }
+  team: { name: string; players: { name: string; profile?: PlayerProfile }[] }
   matches: PastMatch[]
   stats?: StatsSnapshot
 }

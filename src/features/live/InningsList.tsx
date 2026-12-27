@@ -7,21 +7,25 @@ import { ChevronIcon } from '../../components/icons'
 export function InningsList({
   info,
   state,
+  openAll,
   children,
 }: {
   info: MatchInfo
   state: MatchState
+  /** Shows every innings at once, side by side where they fit. */
+  openAll?: boolean
   children: (innings: Innings, index: number) => ReactNode
 }) {
   const [picked, setPicked] = useState<number | null>(null)
   const open = picked ?? state.innings.length - 1
   if (!state.innings.length)
     return <p className="p-4 text-soft">Play hasn't started. The score will appear here ball by ball.</p>
-  return state.innings.map((i, n) => (
-    <section key={n} className="border-b border-line bg-white">
+  const list = state.innings.map((i, n) => (
+    <section key={n} className="min-w-0 border-b border-line bg-white lg:overflow-hidden lg:rounded-lg lg:border">
       <h2>
         <button
-          aria-expanded={open === n}
+          aria-expanded={openAll || open === n}
+          disabled={openAll}
           onClick={() => setPicked(open === n ? -1 : n)}
           className="flex min-h-14 w-full items-center gap-2 px-4 text-left font-semibold"
         >
@@ -30,10 +34,11 @@ export function InningsList({
             {i.runs}/{i.wickets}
           </span>
           <span className="text-sm font-normal text-soft tabular-nums">({oversText(i.legal)} Ov)</span>
-          <ChevronIcon up={open === n} />
+          {!openAll && <ChevronIcon up={open === n} />}
         </button>
       </h2>
-      {open === n && children(i, n)}
+      {(openAll || open === n) && children(i, n)}
     </section>
   ))
+  return <div className={`lg:grid lg:items-start lg:gap-4 ${openAll ? '2xl:grid-cols-2' : ''}`}>{list}</div>
 }
