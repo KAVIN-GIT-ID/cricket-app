@@ -8,7 +8,7 @@ export function Scoreboard({ info, state }: { info: MatchInfo; state: MatchState
   const first = state.innings.length === 2 ? state.innings[0] : null
   if (!i) return null
   return (
-    <section className="border-b border-line bg-sheet lg:overflow-hidden lg:rounded-lg lg:border">
+    <section className="border-b border-line bg-sheet lg:overflow-hidden lg:rounded-2xl lg:border-0">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <h2 className="min-w-0 truncate text-lg title">{battingSide(info, i).name}</h2>
         <p data-score className="shrink-0 tabular-nums">

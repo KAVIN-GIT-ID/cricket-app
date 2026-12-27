@@ -71,14 +71,14 @@ export function SignInPage({ session }: { session: Session }) {
   )
   const known = session.googleClientId ? recent : null
   return (
-    <main className="relative isolate grid min-h-dvh grid-cols-1 items-center overflow-hidden p-5 bg-stadium">
+    <main className="relative isolate grid min-h-dvh grid-cols-1 items-center overflow-hidden p-5 bg-studio">
       <img
         src={lion}
         alt=""
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[115dvh] max-w-none -translate-1/2 opacity-[0.09] lg:h-[135dvh]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[115dvh] max-w-none -translate-1/2 opacity-[0.05] lg:h-[135dvh]"
       />
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center justify-items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        <div className="text-center text-white">
+        <div className="text-center">
           <img
             src={logo}
             alt="New Lions"
@@ -86,9 +86,9 @@ export function SignInPage({ session }: { session: Session }) {
             height={1044}
             className="mx-auto h-auto w-56 drop-shadow-2xl sm:w-72 lg:w-[34rem]"
           />
-          <p className="mt-6 hidden text-xl text-chalk lg:block">Every ball. Every run. Every New Lions match.</p>
+          <p className="mt-6 hidden text-xl text-soft lg:block">Every ball. Every run. Every New Lions match.</p>
         </div>
-        <div className="w-full max-w-md rounded-2xl bg-sheet p-6 shadow-2xl sm:p-8">
+        <div className="w-full max-w-md rounded-2xl bg-sheet p-6 shadow-2xl shadow-ink/10 sm:p-8">
           <h1 className="text-3xl title">{known ? 'Welcome back' : 'Welcome to New Lions'}</h1>
           <p className="mt-2 mb-6 text-soft">Sign in to see team stats, results and live scores.</p>
           {known && (

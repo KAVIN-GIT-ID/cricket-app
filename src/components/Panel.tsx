@@ -14,9 +14,7 @@ export const Panel = ({
   className?: string
   children: ReactNode
 }) => (
-  <section
-    className={`flex min-w-0 flex-col rounded-2xl border border-line bg-sheet p-4 shadow-sm lg:p-5 ${className}`}
-  >
+  <section className={`flex min-w-0 flex-col card p-4 lg:p-5 ${className}`}>
     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
       <div>
         <h2 className="text-lg title">{title}</h2>

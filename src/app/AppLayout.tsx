@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import logo from '../assets/logo.webp'
 import { ButtonLink } from '../components/Button'
 import { BallIcon, PlayersIcon, SignOutIcon, TeamIcon, TrophyIcon } from '../components/icons'
@@ -12,71 +12,71 @@ const TABS = [
   { to: '/matches', label: 'Matches', Icon: BallIcon },
 ]
 
-/** The menu on a laptop or larger. */
-function SideNav() {
+/** The menu across the top on a laptop or larger. */
+function TopNav() {
   const user = useSessionQuery().data?.user
   const [signOut, { isLoading }] = useSignOutMutation()
   if (!user) return null
   return (
-    <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col overflow-y-auto bg-board-3 p-4 text-white lg:flex">
-      <img src={logo} alt="New Lions" width={1100} height={1044} className="mx-auto mb-6 h-auto w-36" />
-      <nav aria-label="Main" className="space-y-1.5">
-        {TABS.map(({ to, label, Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-            className="flex min-h-12 items-center gap-3 rounded-lg px-4 font-medium text-chalk hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-board"
+    <div className="sticky top-0 z-20 hidden border-b border-line bg-sheet lg:block">
+      <div className="wide flex h-14 items-center gap-8">
+        <Link to="/" aria-label="New Lions home" className="flex items-center gap-2.5">
+          <img src={logo} alt="" width={1100} height={1044} className="h-11 w-auto" />
+          <span className="hidden text-lg title xl:block">New Lions</span>
+        </Link>
+        <nav aria-label="Main" className="flex h-full gap-1">
+          {TABS.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className="flex items-center border-y-3 border-transparent px-4 text-sm font-medium text-soft hover:text-ink aria-[current=page]:border-b-accent aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="ml-auto flex min-w-0 items-center gap-2">
+          {user.role === 'scorer' && (
+            <ButtonLink to="/new" variant="accent" className="min-h-10! shrink-0 px-4! text-sm">
+              New match
+            </ButtonLink>
+          )}
+          <AccountButton label={user.name} className="max-w-56 min-w-0 gap-2! px-3 text-sm" />
+          <button
+            type="button"
+            aria-label="Sign out"
+            title="Sign out"
+            disabled={isLoading}
+            onClick={() => signOut({})}
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-field hover:bg-total"
           >
-            <Icon />
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="mt-auto pt-6">
-        {user.role === 'scorer' && (
-          <ButtonLink to="/new" variant="lamp" className="w-full">
-            New match
-          </ButtonLink>
-        )}
-        <AccountButton label={user.name} className="mt-3 w-full justify-start! px-4 text-chalk" />
-        <button
-          type="button"
-          disabled={isLoading}
-          onClick={() => signOut({})}
-          className="flex min-h-11 w-full items-center gap-3 rounded-full px-4 text-chalk hover:bg-white/10"
-        >
-          <SignOutIcon />
-          Sign out
-        </button>
+            <SignOutIcon />
+          </button>
+        </div>
       </div>
-    </aside>
+    </div>
   )
 }
 
 /** Pages with one job, such as scoring. On a phone they use the whole screen, without the bottom menu. */
-export function FocusLayout() {
-  const signedIn = !!useSessionQuery().data?.user
-  return (
-    <>
-      <SideNav />
-      <div className={signedIn ? 'lg:pl-60' : ''}>
-        <Outlet />
-      </div>
-    </>
-  )
-}
+export const FocusLayout = () => (
+  <>
+    <TopNav />
+    <Outlet />
+  </>
+)
 
 /** Main pages. Phones and tablets get a bottom menu, within thumb reach. */
 export const MemberLayout = () => (
   <>
-    <SideNav />
-    <div className="pb-20 lg:pb-0 lg:pl-60">
+    <TopNav />
+    <div className="pb-20 lg:pb-0">
       <Outlet />
     </div>
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="mx-auto flex max-w-3xl">
         {TABS.map(({ to, label, Icon }) => (
@@ -84,7 +84,7 @@ export const MemberLayout = () => (
             key={to}
             to={to}
             end={to === '/'}
-            className="-mt-px flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-sm text-soft aria-[current=page]:border-board aria-[current=page]:font-semibold aria-[current=page]:text-board"
+            className="-mt-px flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-sm text-soft aria-[current=page]:border-accent aria-[current=page]:font-semibold aria-[current=page]:text-ink"
           >
             <Icon />
             {label}

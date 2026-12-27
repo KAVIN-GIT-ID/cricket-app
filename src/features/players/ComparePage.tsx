@@ -93,7 +93,7 @@ function Pick({
   onPick: (id: string) => void
 }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-sheet p-3 text-center sm:p-5">
+    <div className="min-w-0 card p-3 text-center sm:p-5">
       <Link to={`/players/${player.id}`} className="mx-auto flex w-fit flex-col items-center gap-2 hover:underline">
         <Avatar player={player} size="xl" />
         <span className="text-lg title break-words sm:text-2xl">{player.name}</span>

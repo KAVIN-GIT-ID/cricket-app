@@ -25,7 +25,7 @@ export function TeamsPage() {
       {teams?.length === 0 && <p className="text-soft">No teams yet. Add your team and the one you're playing.</p>}
       <ul className="card-grid empty:hidden">
         {teams?.map((t) => (
-          <li key={t.id} className="overflow-hidden rounded-lg border border-line bg-sheet">
+          <li key={t.id} className="overflow-hidden card">
             <button
               className="flex min-h-14 w-full items-center justify-between gap-4 px-4 text-left enabled:hover:bg-field enabled:active:bg-field"
               disabled={!scorer}

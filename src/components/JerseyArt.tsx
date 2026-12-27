@@ -59,20 +59,20 @@ export function JerseyArt({ name, number, className = '' }: { name: string; numb
         fill="#fff"
         fontSize="38"
         className="figure"
-        {...(label.length > 9 ? { textLength: 190, lengthAdjust: 'spacingAndGlyphs' } : {})}
+        {...(label.length > 7 ? { textLength: 190, lengthAdjust: 'spacingAndGlyphs' } : {})}
       >
         {label}
       </text>
       {number && (
         <text
           x="200"
-          y="312"
+          y="300"
           textAnchor="middle"
           fill="#fff"
           stroke="#d9b23f"
           strokeWidth="5"
           paintOrder="stroke"
-          fontSize={number.length > 2 ? 150 : 200}
+          fontSize={number.length > 2 ? 118 : 168}
           className="figure"
         >
           {number}

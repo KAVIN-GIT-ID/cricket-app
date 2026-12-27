@@ -40,6 +40,12 @@ export const router = createBrowserRouter([
                 lazy: async () => ({ Component: (await import('../features/players/PlayerPage')).PlayerPage }),
               },
               {
+                path: 'partnerships/:place',
+                lazy: async () => ({
+                  Component: (await import('../features/dashboard/PartnershipPage')).PartnershipPage,
+                }),
+              },
+              {
                 path: 'results',
                 lazy: async () => ({ Component: (await import('../features/history/HistoryPage')).HistoryPage }),
               },

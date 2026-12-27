@@ -32,7 +32,7 @@ export function PlayersPage() {
     <PageLayout
       title="Players"
       action={
-        <ButtonLink to="/players/compare" variant="onDark" tight className="gap-2 px-3">
+        <ButtonLink to="/players/compare" variant="outline" tight className="gap-2 px-3">
           <CompareIcon />
           Compare
         </ButtonLink>
@@ -80,7 +80,7 @@ export function PlayersPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line bg-sheet xl:block 2xl:mt-0">
+          <div className="mt-4 hidden overflow-x-auto card xl:block 2xl:mt-0">
             <StatsTable
               title="Player"
               middle
@@ -128,10 +128,7 @@ export function PlayersPage() {
 }
 
 const RankRow = ({ player: p, place, board }: { player: PlayerStats; place: number; board: Board }) => (
-  <Link
-    to={`/players/${p.id}`}
-    className="flex min-h-20 items-center gap-3 rounded-xl border border-line bg-sheet p-3 hover:bg-field active:bg-field"
-  >
+  <Link to={`/players/${p.id}`} className="flex min-h-20 items-center gap-3 card p-3 hover:bg-field active:bg-field">
     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-total font-semibold text-name tabular-nums">
       {place}
     </span>

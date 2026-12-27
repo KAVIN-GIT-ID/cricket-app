@@ -1,74 +1,83 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter/opsz.css';
 
-/* Broadcast blue headers over white score sheets, with gold for choices. */
+/* White cards on a pale grey page, black type, and one red. */
 @theme {
-  --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --color-field: #f2f3f5;
-  --color-ink: #1c2430;
-  --color-soft: #5b6472;
-  --color-line: #dde0e6;
-  --color-board: #1f4396;
-  --color-board-2: #17336f;
-  --color-board-3: #14204c;
-  --color-chalk: #d3ddf6;
-  --color-name: #0b3f8a;
-  --color-total: #e6f0fe;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
+  --color-field: #f4f4f6;
+  --color-ink: #121214;
+  --color-soft: #64646c;
+  --color-line: #e8e8ec;
+  --color-board: #121214;
+  --color-board-2: #33333a;
+  --color-name: #121214;
+  --color-total: #eeeef1;
   --color-six: #1d77a6;
   --color-four: #17804a;
-  --color-ball: #cf3636;
-  --color-lamp: #d9b23f;
+  --color-ball: #d6283a;
+  /* Tied matches. */
+  --color-lamp: #e3b341;
   /* Chart pair, checked for colour-blind separation and contrast on white. */
   --color-ours: #1f8a5f;
-  --color-theirs: #c2410c;
-  --color-us: #b8860b;
-  --color-them: #2f6fde;
+  --color-theirs: #6b6b73;
+  --color-us: #d6283a;
+  --color-them: #6b6b73;
+  /* What is left over in a shared bar, such as extras. */
+  --color-rest: #bcbcc6;
   /* Cards, fields and dialogs. */
   --color-sheet: #fff;
+  /* The red of the ball in the logo: for the current page, main buttons and our own line in charts. */
+  --color-accent: #d6283a;
 }
 
-/* One typeface in three widths: wide for titles, normal for reading, narrow for scores. */
+/* The iOS look: San Francisco on Apple devices and Inter, its closest match, everywhere else. */
 @utility title {
-  font-stretch: 114%;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
   text-wrap: balance;
 }
 @utility figure {
-  font-stretch: 76%;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Header gradient with the faint rings of a stadium seen from above. */
-@utility bg-stadium {
+/* Soft studio light behind a player or a score, with the faint rings of a stadium seen from above. */
+@utility bg-studio {
   background:
-    radial-gradient(circle at 105% -40%, rgb(12 18 48 / 0.35) 0 45%, transparent 45.3%),
-    radial-gradient(circle at 100% -10%, rgb(12 18 48 / 0.2) 0 60%, transparent 60.3%),
-    linear-gradient(120deg, #3f61b8, #26336b 85%);
+    radial-gradient(circle at 105% -40%, rgb(18 18 30 / 0.018) 0 45%, transparent 45.3%),
+    radial-gradient(circle at 100% -10%, rgb(18 18 30 / 0.014) 0 60%, transparent 60.3%),
+    linear-gradient(120deg, #fff 30%, #efeff3);
 }
 
-/* A thin gold edge, and a band of light that crosses the card once when the app is opened (see shineOnce). */
+/* Match-night colours behind CricketArt. White words stay readable over all of it. */
+@utility bg-festival {
+  color: #fff;
+  background:
+    radial-gradient(circle at 78% 120%, rgb(224 30 110 / 0.6), transparent 45%),
+    radial-gradient(circle at 100% -20%, rgb(39 110 245 / 0.55), transparent 45%),
+    linear-gradient(115deg, #1c0b45, #3a0f6b 55%, #5a1280);
+}
+
+/* A white card that lifts off the page. */
+@utility card {
+  border-radius: var(--radius-2xl);
+  background-color: var(--color-sheet);
+  box-shadow:
+    0 1px 2px rgb(18 18 30 / 0.05),
+    0 6px 20px rgb(18 18 30 / 0.045);
+}
+
+/* A band of light that crosses the card once when the app is opened (see shineOnce). */
 @utility shine {
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow:
-      inset 0 0 0 1px rgb(217 178 63 / 0.55),
-      inset 0 1px 0 1px rgb(255 255 255 / 0.25);
-    pointer-events: none;
-  }
   &::after {
     content: '';
     position: absolute;
     inset: -20% auto -20% 0;
     width: 45%;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
     transform: translateX(-160%) skewX(-18deg);
     pointer-events: none;
     animation: shine 1.4s ease-in-out calc(0.5s + var(--shine-delay, 0s)) both;
@@ -88,15 +97,6 @@
   }
 }
 
-/* Figures that catch the light, white into gold. */
-@utility foil {
-  color: transparent;
-  background: linear-gradient(170deg, #fff 35%, #f0d27a 85%) text;
-  @media (forced-colors: active) {
-    color: CanvasText;
-  }
-}
-
 /* Page width: edge to edge with room to breathe, and a limit only on very large screens. */
 @utility wide {
   @apply mx-auto w-full max-w-[120rem] px-4 sm:px-6 lg:px-8;
@@ -104,12 +104,13 @@
 
 /* Cards side by side, as many as fit. */
 @utility card-grid {
-  @apply grid gap-3 md:grid-cols-2 lg:gap-4 xl:grid-cols-3 2xl:grid-cols-4;
+  @apply grid grid-cols-1 gap-3 md:grid-cols-2 lg:gap-4 xl:grid-cols-3 2xl:grid-cols-4;
 }
 
 @layer base {
   body {
-    @apply bg-sheet font-sans text-ink antialiased;
+    @apply bg-field font-sans text-ink antialiased;
+    letter-spacing: -0.011em;
     -webkit-tap-highlight-color: transparent;
   }
   button:not(:disabled),
@@ -121,11 +122,11 @@
     touch-action: manipulation;
   }
   :focus-visible {
-    outline: 3px solid var(--color-lamp);
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--color-ink);
+    box-shadow: 0 0 0 2px #fff;
   }
   dialog::backdrop {
-    background: rgb(15 20 40 / 0.6);
+    background: rgb(12 11 13 / 0.65);
   }
 }

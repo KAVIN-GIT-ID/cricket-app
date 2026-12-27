@@ -31,7 +31,7 @@ export function Commentary({ info, state, events }: { info: MatchInfo; state: Ma
       <div
         role="group"
         aria-label="Show"
-        className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] mx-auto flex w-fit rounded-xl bg-lamp shadow-lg lg:sticky lg:bottom-6 lg:mt-6"
+        className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] mx-auto flex w-fit rounded-xl bg-sheet p-1 shadow-xl ring-1 ring-line lg:sticky lg:bottom-6 lg:mt-6"
       >
         {FILTERS.map((f) => (
           <button

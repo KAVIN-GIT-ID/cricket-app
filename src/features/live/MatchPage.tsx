@@ -61,7 +61,7 @@ export function MatchPage() {
         action={
           <>
             {data.canScore && playing && (
-              <ButtonLink variant="onDark" tight to={`/m/${id}/score`} aria-label="Score this match">
+              <ButtonLink variant="outline" tight to={`/m/${id}/score`} aria-label="Score this match">
                 Score
               </ButtonLink>
             )}

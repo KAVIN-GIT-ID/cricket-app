@@ -75,3 +75,13 @@ export const SignOutIcon = () => (
     <path d="M14 4H5v16h9M10 12h11m-4-4 4 4-4 4" />
   </Icon>
 )
+export const CloseIcon = () => (
+  <Icon>
+    <path d="m6 6 12 12M18 6 6 18" />
+  </Icon>
+)
+export const NextIcon = () => (
+  <Icon>
+    <path d="m9 5 7 7-7 7" />
+  </Icon>
+)

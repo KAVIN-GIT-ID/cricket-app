@@ -55,7 +55,7 @@ export function Opponents({ list }: { list: Opponent[] }) {
           <li key={o.name}>
             <Link
               to={o.played === 1 ? gameLink(o.last) : `/results?find=${encodeURIComponent(o.name)}`}
-              className="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-sheet px-4 py-3 shadow-xs hover:border-board"
+              className="flex h-full items-center justify-between gap-3 card px-4 py-3 hover:bg-field"
             >
               <span className="min-w-0">
                 <span className="block truncate font-semibold text-name">{o.name}</span>

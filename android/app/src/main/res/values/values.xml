@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">New Lions</string>
-    <color name="brand">#33509C</color>
+    <color name="brand">#FFFFFF</color>
     <color name="navigation">#FFFFFF</color>
     <style name="Theme.NewLions" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/brand</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

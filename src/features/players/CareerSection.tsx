@@ -41,67 +41,77 @@ export function CareerSection({ career }: { career: Career }) {
         )}
         <div className="grid grid-cols-1 items-start gap-6 2xl:grid-cols-2">
           {formats.length > 0 && (
-            <StatsTable
-              title="Batting"
-              rows={formats}
-              name={(f) => f.name}
-              columns={[
-                { short: 'Inns', full: 'Innings', value: (f) => f.innings },
-                { short: 'Runs', full: 'Runs', value: (f) => f.runs, strong: true },
-                { short: 'Avg', full: 'Average', value: (f) => rate(f.average) },
-                { short: 'SR', full: 'Strike rate', value: (f) => rate(f.strikeRate) },
-                { short: 'High', full: 'High score', value: (f) => f.high || '–' },
-              ]}
-            />
+            <div className="overflow-hidden card">
+              <StatsTable
+                title="Batting"
+                rows={formats}
+                name={(f) => f.name}
+                columns={[
+                  { short: 'Inns', full: 'Innings', value: (f) => f.innings },
+                  { short: 'Runs', full: 'Runs', value: (f) => f.runs, strong: true },
+                  { short: 'Avg', full: 'Average', value: (f) => rate(f.average) },
+                  { short: 'SR', full: 'Strike rate', value: (f) => rate(f.strikeRate) },
+                  { short: 'High', full: 'High score', value: (f) => f.high || '–' },
+                ]}
+              />
+            </div>
           )}
           {bowled.length > 0 && (
-            <StatsTable
-              title="Bowling"
-              rows={bowled}
-              name={(f) => f.name}
-              columns={[
-                { short: 'Inns', full: 'Innings', value: (f) => f.bowlInnings },
-                { short: 'Wkts', full: 'Wickets', value: (f) => f.wickets, strong: true },
-                { short: 'Avg', full: 'Average', value: (f) => rate(f.bowlAverage) },
-                { short: 'Econ', full: 'Economy', value: (f) => rate(f.economy) },
-                { short: 'Best', full: 'Best bowling', value: (f) => f.best || '–' },
-              ]}
-            />
+            <div className="overflow-hidden card">
+              <StatsTable
+                title="Bowling"
+                rows={bowled}
+                name={(f) => f.name}
+                columns={[
+                  { short: 'Inns', full: 'Innings', value: (f) => f.bowlInnings },
+                  { short: 'Wkts', full: 'Wickets', value: (f) => f.wickets, strong: true },
+                  { short: 'Avg', full: 'Average', value: (f) => rate(f.bowlAverage) },
+                  { short: 'Econ', full: 'Economy', value: (f) => rate(f.economy) },
+                  { short: 'Best', full: 'Best bowling', value: (f) => f.best || '–' },
+                ]}
+              />
+            </div>
           )}
           {years.length > 0 && (
-            <StatsTable
-              title="Year"
-              rows={years}
-              name={(y) => y.year}
-              columns={[
-                { short: 'Runs', full: 'Runs', value: (y) => y.runs, strong: true },
-                { short: 'High', full: 'High score', value: (y) => y.high || '–' },
-                { short: 'Wkts', full: 'Wickets', value: (y) => y.wickets, strong: true },
-                { short: 'Best', full: 'Best bowling', value: (y) => y.best || '–' },
-              ]}
-            />
+            <div className="overflow-hidden card">
+              <StatsTable
+                title="Year"
+                rows={years}
+                name={(y) => y.year}
+                columns={[
+                  { short: 'Runs', full: 'Runs', value: (y) => y.runs, strong: true },
+                  { short: 'High', full: 'High score', value: (y) => y.high || '–' },
+                  { short: 'Wkts', full: 'Wickets', value: (y) => y.wickets, strong: true },
+                  { short: 'Best', full: 'Best bowling', value: (y) => y.best || '–' },
+                ]}
+              />
+            </div>
           )}
           {career.bestBatting.length > 0 && (
-            <StatsTable
-              title="Most runs against"
-              rows={withId(career.bestBatting, (b) => b.team)}
-              name={(b) => b.team}
-              columns={[
-                { short: 'Runs', full: 'Runs', value: (b) => b.runs, strong: true },
-                { short: 'SR', full: 'Strike rate', value: (b) => rate(b.strikeRate) },
-              ]}
-            />
+            <div className="overflow-hidden card">
+              <StatsTable
+                title="Most runs against"
+                rows={withId(career.bestBatting, (b) => b.team)}
+                name={(b) => b.team}
+                columns={[
+                  { short: 'Runs', full: 'Runs', value: (b) => b.runs, strong: true },
+                  { short: 'SR', full: 'Strike rate', value: (b) => rate(b.strikeRate) },
+                ]}
+              />
+            </div>
           )}
           {career.bestBowling.length > 0 && (
-            <StatsTable
-              title="Most wickets against"
-              rows={withId(career.bestBowling, (b) => b.team)}
-              name={(b) => b.team}
-              columns={[
-                { short: 'Wkts', full: 'Wickets', value: (b) => b.wickets, strong: true },
-                { short: 'Econ', full: 'Economy', value: (b) => rate(b.economy) },
-              ]}
-            />
+            <div className="overflow-hidden card">
+              <StatsTable
+                title="Most wickets against"
+                rows={withId(career.bestBowling, (b) => b.team)}
+                name={(b) => b.team}
+                columns={[
+                  { short: 'Wkts', full: 'Wickets', value: (b) => b.wickets, strong: true },
+                  { short: 'Econ', full: 'Economy', value: (b) => rate(b.economy) },
+                ]}
+              />
+            </div>
           )}
         </div>
         <Names title="Teams" list={career.teams} />
@@ -117,7 +127,7 @@ const Names = ({ title, list }: { title: string; list: string[] }) =>
       <h3 className="font-semibold">{title}</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
         {list.map((x, n) => (
-          <li key={n} className="rounded-sm border border-line bg-sheet px-2 py-1 break-words">
+          <li key={n} className="rounded-md bg-sheet px-2.5 py-1 break-words shadow-sm">
             {x}
           </li>
         ))}

@@ -36,7 +36,7 @@ function canvas(w: number, h: number) {
   el.height = Math.max(1, Math.round(h))
   const context = el.getContext('2d')!
   // Shows behind see-through pictures, which JPEG cannot store.
-  context.fillStyle = '#26336b'
+  context.fillStyle = '#e9e9ee'
   context.fillRect(0, 0, el.width, el.height)
   return {
     context,

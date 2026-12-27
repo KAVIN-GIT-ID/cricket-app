@@ -35,28 +35,28 @@ export function Leaderboard({ players, className }: { players: PlayerStats[]; cl
       }
     >
       <Chips label="Ranking" options={OPTIONS} value={id} onChange={setId} />
-      <ol className="mt-3">
+      <ol className="mt-2">
         {top.map((p, n) => (
           <li key={n}>
             <Link
               to={`/players/${p.id}`}
-              className="flex min-h-15 items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-field sm:gap-4"
+              className="flex min-h-12 items-center gap-3 rounded-xl px-2 py-1 hover:bg-field sm:gap-4"
             >
-              <span className={`w-5 shrink-0 text-center text-2xl figure ${n ? 'text-soft' : 'text-us'}`}>{n + 1}</span>
-              <Avatar player={p} />
+              <span className={`w-5 shrink-0 text-center text-lg figure ${n ? 'text-soft' : 'text-us'}`}>{n + 1}</span>
+              <Avatar player={p} size="sm" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="truncate font-semibold">{p.name}</span>
-                  <span className="hidden shrink-0 text-sm text-soft sm:block">{board.detail(p.totals)}</span>
+                  <span className="truncate text-sm font-semibold">{p.name}</span>
+                  <span className="hidden shrink-0 text-xs text-soft sm:block">{board.detail(p.totals)}</span>
                 </span>
-                <span aria-hidden className="mt-1.5 block h-2 overflow-hidden rounded-full bg-line">
+                <span aria-hidden className="mt-1 block h-1.5 overflow-hidden rounded-full bg-line">
                   <span
-                    className={`block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none ${n ? 'bg-them' : 'bg-us'}`}
+                    className={`block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none ${n ? 'bg-ink/80' : 'bg-accent'}`}
                     style={{ width: `${((board.value(p.totals) ?? 0) / most) * 100}%` }}
                   />
                 </span>
               </span>
-              <b className="w-16 shrink-0 text-right text-3xl figure">{board.text(p.totals)}</b>
+              <b className="w-12 shrink-0 text-right text-xl figure">{board.text(p.totals)}</b>
             </Link>
           </li>
         ))}

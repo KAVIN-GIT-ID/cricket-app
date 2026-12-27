@@ -1,6 +1,11 @@
 import { photoUrl } from './photoUrl'
 
-const SIZE = { md: 'size-12 text-base', lg: 'size-16 text-2xl', xl: 'size-24 text-3xl sm:size-32' }
+const SIZE = {
+  sm: 'size-9 text-sm',
+  md: 'size-12 text-base',
+  lg: 'size-16 text-2xl',
+  xl: 'size-24 text-3xl sm:size-32',
+}
 
 /** The player's photo, or their initials until there is one. */
 export function Avatar({

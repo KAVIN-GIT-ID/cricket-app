@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import lion from '../../assets/lion.webp'
 import { ButtonLink } from '../../components/Button'
+import { CricketArt } from '../../components/CricketArt'
 import { ConfirmDialog } from '../../components/Dialog'
 import { ErrorText, Loading } from '../../components/feedback'
 import { PageLayout } from '../../components/PageLayout'
@@ -66,7 +66,7 @@ export function MatchListPage() {
       {team?.team && latest && (
         <Section title={matches?.length ? 'Earlier results' : 'Latest results'}>
           <div className="grid gap-3 lg:gap-4 xl:grid-cols-3">
-            <ResultCard feature game={latest} teamName={team.team.name} />
+            <ResultCard feature bright game={latest} teamName={team.team.name} />
             <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4 xl:col-span-2 2xl:grid-cols-3">
               {earlier.map((g) => (
                 <li key={g.key}>
@@ -77,7 +77,7 @@ export function MatchListPage() {
           </div>
           <Link
             to="/results"
-            className="mt-4 flex min-h-12 items-center justify-center rounded-md border border-line bg-sheet font-semibold hover:border-board sm:inline-flex sm:px-8"
+            className="mt-4 flex min-h-12 items-center justify-center rounded-xl border border-line bg-sheet font-semibold hover:bg-field sm:inline-flex sm:px-8"
           >
             See all {stats!.games.length} results
           </Link>
@@ -103,20 +103,16 @@ export function MatchListPage() {
 
 /** Fills the page until the first match is scored here, and says what will appear. */
 const NothingYet = ({ scorer }: { scorer: boolean }) => (
-  <section className="relative isolate mb-9 overflow-hidden rounded-xl px-5 py-7 text-white shadow-md bg-stadium sm:px-8 sm:py-9">
-    <img
-      src={lion}
-      alt=""
-      className="pointer-events-none absolute top-1/2 -right-10 -z-10 h-[150%] max-w-none -translate-y-1/2 opacity-15 sm:right-6"
-    />
+  <section className="relative isolate mb-9 overflow-hidden card px-5 pt-7 pb-44 bg-festival sm:px-8 sm:py-9">
+    <CricketArt className="right-0 bottom-0 h-40 sm:h-full" />
     <h2 className="max-w-md text-2xl title sm:text-3xl">No matches scored here yet</h2>
-    <p className="mt-2 max-w-md text-chalk">
+    <p className="mt-2 max-w-md text-white/80 sm:max-w-xs lg:max-w-md">
       {scorer
         ? 'Start a match and everyone in the team can follow it ball by ball.'
         : 'When your scorer starts a match, you can follow it here ball by ball.'}
     </p>
     {scorer && (
-      <ButtonLink to="/new" variant="lamp" className="mt-5 px-8">
+      <ButtonLink to="/new" variant="accent" className="mt-5 px-8">
         New match
       </ButtonLink>
     )}

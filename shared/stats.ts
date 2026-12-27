@@ -66,7 +66,11 @@ export type PlayedMatch = {
 }
 
 export type DashboardData = {
-  team: { id: string; name: string; players: { id: string; name: string; photo?: string | null; profile?: PlayerProfile | null }[] } | null
+  team: {
+    id: string
+    name: string
+    players: { id: string; name: string; photo?: string | null; profile?: PlayerProfile | null }[]
+  } | null
   snapshot: StatsSnapshot | null
   past: PastMatch[]
   played: PlayedMatch[]
@@ -303,7 +307,14 @@ const range = (values: (number | undefined)[]) => {
   return known.length ? { high: Math.max(...known), low: Math.min(...known) } : null
 }
 
-export type PlayerStats = { id: string; name: string; photo: string | null; profile: PlayerProfile | null; totals: Totals; form: Form }
+export type PlayerStats = {
+  id: string
+  name: string
+  photo: string | null
+  profile: PlayerProfile | null
+  totals: Totals
+  form: Form
+}
 
 export function buildDashboard({ team, snapshot, past, played }: DashboardData) {
   const recent = played.toSorted((a, b) => b.playedOn.localeCompare(a.playedOn))

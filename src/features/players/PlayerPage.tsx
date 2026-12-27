@@ -39,7 +39,7 @@ export function PlayerPage() {
   const place = rank(stats.players, boardById('mvp')).indexOf(player) + 1
   return (
     <div className="lg:wide lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:py-8 xl:grid-cols-[26rem_minmax(0,1fr)]">
-      <div className="lg:sticky lg:top-8">
+      <div className="lg:sticky lg:top-24">
         <ProfileCard
           player={player}
           teamName={data.team!.name}
@@ -50,7 +50,7 @@ export function PlayerPage() {
               {scorer && <PhotoButton player={player} />}
               <Link
                 to={`/players/compare?a=${player.id}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-board-3/70 px-4 font-semibold hover:bg-board-3"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sheet px-4 font-semibold shadow-sm ring-1 ring-line hover:bg-field"
               >
                 <CompareIcon />
                 Compare
@@ -147,7 +147,7 @@ const Recent = ({ label, list }: { label: string; list: string[] }) =>
     <p className="mb-3 flex flex-wrap items-center gap-2">
       <span className="text-sm text-soft">{label}, latest first</span>
       {list.map((x, n) => (
-        <span key={n} className="rounded-sm bg-board px-2 py-1 font-semibold text-white tabular-nums">
+        <span key={n} className="rounded-md bg-sheet px-2.5 py-1 font-semibold tabular-nums shadow-sm">
           {x}
         </span>
       ))}

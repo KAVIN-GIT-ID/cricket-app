@@ -6,7 +6,8 @@ import { bad } from '../lib/input'
 import { SIZES, type Size, photoKey, removePhotos } from '../lib/photos'
 import { players } from '../schema'
 
-const MAX_BYTES: Record<Size, number> = { full: 900 * 1024, thumb: 80 * 1024 }
+const MAX_BYTES: Record<Size, number> = { full: 900 * 1024, thumb: 80 * 1024, cut: 300 * 1024 }
+const TYPE: Record<Size, string> = { full: 'image/jpeg', thumb: 'image/jpeg', cut: 'image/webp' }
 
 export const photoRoutes = new Hono<App>()
 
@@ -22,18 +23,23 @@ photoRoutes.get('/:player/:version/:size', requireUser, async (c) => {
   const file = await c.env.PHOTOS.get(photoKey(c, player, version, known))
   if (!file) return c.notFound()
   return c.body(file.body, 200, {
-    'Content-Type': 'image/jpeg',
+    'Content-Type': TYPE[known],
     'Cache-Control': 'private, max-age=31536000, immutable',
   })
 })
 
 /** Checks the first bytes, because a file name or type can say anything. */
-async function readJpeg(form: FormData, size: Size) {
+async function readPicture(form: FormData, size: Size) {
   const file = form.get(size)
   if (!file || typeof file === 'string') return bad('Choose a photo')
   if (file.size > MAX_BYTES[size]) return bad('This photo is too large')
   const bytes = new Uint8Array(await file.arrayBuffer())
-  if (bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) return bad('This file is not a photo')
+  const text = (from: number, to: number) => String.fromCharCode(...bytes.slice(from, to))
+  const good =
+    size === 'cut'
+      ? text(0, 4) === 'RIFF' && text(8, 12) === 'WEBP'
+      : bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+  if (!good) return bad('This file is not a photo')
   return bytes
 }
 
@@ -41,11 +47,13 @@ photoRoutes.put('/:player', requireScorer, async (c) => {
   const player = await findPlayer(c, c.req.param('player'))
   if (!player) return c.notFound()
   const form = await c.req.formData().catch(() => bad('Choose a photo'))
-  const files = await Promise.all(SIZES.map(async (size) => ({ size, bytes: await readJpeg(form, size) })))
-  const photo = crypto.randomUUID()
+  const sizes = SIZES.filter((size) => size !== 'cut' || form.has('cut'))
+  const files = await Promise.all(sizes.map(async (size) => ({ size, bytes: await readPicture(form, size) })))
+  // The ending tells the app that there is a version without a background.
+  const photo = crypto.randomUUID() + (form.has('cut') ? '-cut' : '')
   await Promise.all(
     files.map(({ size, bytes }) =>
-      c.env.PHOTOS.put(photoKey(c, player.id, photo, size), bytes, { httpMetadata: { contentType: 'image/jpeg' } }),
+      c.env.PHOTOS.put(photoKey(c, player.id, photo, size), bytes, { httpMetadata: { contentType: TYPE[size] } }),
     ),
   )
   await drizzle(c.env.DB).update(players).set({ photo }).where(eq(players.id, player.id))

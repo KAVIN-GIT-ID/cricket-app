@@ -21,7 +21,7 @@ export function InningsList({
   if (!state.innings.length)
     return <p className="p-4 text-soft">Play hasn't started. The score will appear here ball by ball.</p>
   const list = state.innings.map((i, n) => (
-    <section key={n} className="min-w-0 border-b border-line bg-sheet lg:overflow-hidden lg:rounded-lg lg:border">
+    <section key={n} className="min-w-0 border-b border-line bg-sheet lg:overflow-hidden lg:rounded-2xl lg:border-0">
       <h2>
         <button
           aria-expanded={openAll || open === n}

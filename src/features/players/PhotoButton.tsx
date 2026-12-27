@@ -36,7 +36,7 @@ export function PhotoButton({ player }: { player: { id: string; name: string; ph
       <button
         type="button"
         onClick={show}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-board-3/70 px-4 font-semibold text-white hover:bg-board-3"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sheet px-4 font-semibold shadow-sm ring-1 ring-line hover:bg-field"
       >
         <CameraIcon />
         {player.photo ? 'Change photo' : 'Add photo'}

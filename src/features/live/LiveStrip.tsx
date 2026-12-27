@@ -20,7 +20,7 @@ export function LiveStrip({ info, state }: { info: MatchInfo; state: MatchState 
     ),
   ]
   return (
-    <div className="bg-field py-3">
+    <div className="border-t border-line bg-sheet py-3">
       <p className="flex justify-between gap-3 px-4 text-sm font-semibold">
         <span>
           {plural(over.runs, 'run')} {i.bowler ? 'this over' : 'last over'}
@@ -35,7 +35,7 @@ export function LiveStrip({ info, state }: { info: MatchInfo; state: MatchState 
           <BallChip key={n} label={b} />
         ))}
         {i.freeHit ? (
-          <span className="ml-auto rounded-sm bg-lamp px-2 py-0.5 font-semibold">Free hit</span>
+          <span className="ml-auto rounded-sm bg-accent px-2 py-0.5 font-semibold text-white">Free hit</span>
         ) : (
           <span className="ml-auto text-sm text-soft tabular-nums">
             Partnership {i.partnership.runs} ({i.partnership.balls})

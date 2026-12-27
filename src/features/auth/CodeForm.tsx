@@ -21,7 +21,7 @@ export function CodeForm({ busy, onSubmit }: { busy: boolean; onSubmit: (code: s
         value={code}
         onChange={(e) => setCode(e.target.value)}
       />
-      <Button type="submit" variant="lamp" block disabled={busy}>
+      <Button type="submit" variant="accent" block disabled={busy}>
         {busy ? 'Checking…' : 'Open team page'}
       </Button>
     </form>

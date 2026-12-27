@@ -12,9 +12,9 @@ import { MonthChart } from './MonthChart'
 import { Opponents } from './Opponents'
 import { Partnerships } from './Partnerships'
 import { ScoreChart } from './ScoreChart'
-import { StarPlayer } from './StarPlayer'
 import { TeamHero } from './TeamHero'
 import { TopperCard } from './TopperCard'
+import { TopPlayers, topFaces } from './TopPlayers'
 import { WinPanels } from './WinPanels'
 
 export function TeamPage() {
@@ -30,19 +30,21 @@ export function TeamPage() {
         {scorer && <ImportButton />}
       </PageLayout>
     )
-  const [star, ...others] = leadersOf(stats.players)
+  const faces = topFaces(stats.players)
+  // The poster already shows these two.
+  const others = leadersOf(stats.players).filter((l) => !faces.some((f) => f.player.id === l.player.id))
   return (
     <>
       <TeamHero name={data.team.name} stats={stats} />
       <main className="wide pt-5 pb-8">
-        {star && (
+        {faces.length > 0 && (
           <Section title="Leaders" note="Pick a player to see their full record">
             <div className="grid gap-3 lg:gap-4 xl:grid-cols-12">
-              <StarPlayer leader={star} className="xl:col-span-5" />
+              <TopPlayers faces={faces} className="xl:col-span-5" />
               <Leaderboard players={stats.players} className="xl:col-span-7" />
             </div>
             {others.length > 0 && (
-              <ul className="mt-3 grid grid-cols-2 gap-3 lg:mt-4 lg:gap-4 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none">
+              <ul className="mt-3 grid grid-cols-1 gap-3 min-[22rem]:grid-cols-2 lg:mt-4 lg:gap-4 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none">
                 {others.slice(0, 4).map((leader, n) => (
                   <li key={leader.player.id} className="min-w-0">
                     <TopperCard leader={leader} order={n + 2} />

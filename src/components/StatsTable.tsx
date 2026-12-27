@@ -22,7 +22,7 @@ export function StatsTable<T extends { id: string }>({
   rows: T[]
   name: (row: T, index: number) => ReactNode
   columns: Column<T>[]
-  /** Rows to pick out with a blue edge, such as batters at the crease. */
+  /** Rows to pick out with a coloured edge, such as batters at the crease. */
   marked?: (row: T) => boolean
   /** Centres each row, for names with a picture beside them. */
   middle?: boolean
@@ -30,7 +30,7 @@ export function StatsTable<T extends { id: string }>({
   const cell = 'py-3 pl-2.5 text-right tabular-nums last:pr-4'
   return (
     <table className="w-full bg-sheet">
-      <thead className="bg-field text-sm text-soft">
+      <thead className="border-b border-line bg-sheet text-sm text-soft">
         <tr>
           <th scope="col" className="py-2.5 pl-4 text-left font-semibold">
             {title}
@@ -59,7 +59,7 @@ export function StatsTable<T extends { id: string }>({
         {rows.map((r, index) => (
           <tr
             key={r.id}
-            className={`border-b border-line ${middle ? 'align-middle' : 'align-top'} ${marked?.(r) ? 'shadow-[inset_4px_0_var(--color-name)]' : ''}`}
+            className={`border-line not-last:border-b ${middle ? 'align-middle' : 'align-top'} ${marked?.(r) ? 'shadow-[inset_4px_0_var(--color-accent)]' : ''}`}
           >
             <th scope="row" className="py-3 pl-4 text-left font-semibold break-words text-name">
               {name(r, index)}

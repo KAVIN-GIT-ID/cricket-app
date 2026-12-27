@@ -29,7 +29,7 @@ export function ScoringPad({ info, innings, add }: { info: MatchInfo; innings: I
         ? 'Runs taken without hitting the ball'
         : 'Tap the runs scored'
   const plate =
-    'figure grid h-16 lg:h-20 place-items-center rounded-md text-4xl active:scale-97 disabled:opacity-35 motion-reduce:active:scale-100'
+    'figure grid h-16 lg:h-20 place-items-center rounded-xl text-4xl active:scale-97 disabled:opacity-35 motion-reduce:active:scale-100'
   return (
     <>
       <div className="grid grid-cols-4 gap-2" role="group" aria-label="Extras">
@@ -38,7 +38,7 @@ export function ScoringPad({ info, innings, add }: { info: MatchInfo; innings: I
             key={x}
             aria-pressed={on.has(x)}
             onClick={() => toggle(x)}
-            className="min-h-12 rounded-md border border-line bg-sheet font-semibold aria-pressed:border-ink aria-pressed:bg-lamp"
+            className="min-h-12 rounded-xl border border-line bg-sheet font-semibold aria-pressed:border-board aria-pressed:bg-board aria-pressed:text-white"
           >
             {label}
           </button>

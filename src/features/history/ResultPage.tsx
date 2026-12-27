@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router'
 import { type Game, type Score, oversOf, winRate } from '../../../shared/stats'
 import { ButtonLink } from '../../components/Button'
+import { CricketArt } from '../../components/CricketArt'
 import { PageStatus } from '../../components/feedback'
 import { FigureList } from '../../components/FigureList'
 import { dayText, decimal, percent } from '../../components/format'
@@ -42,8 +43,9 @@ export function ResultPage() {
     <PageLayout title={`${data.team!.name} vs ${game.opponent}`} back="/results" backLabel="Results">
       <div className="grid gap-x-8 lg:grid-cols-2">
         <div className="min-w-0">
-          <section className="mb-9 rounded-2xl p-5 text-white shadow-lg bg-stadium sm:p-7">
-            <p className="flex items-center justify-between gap-3 text-chalk">
+          <section className="relative isolate mb-9 overflow-hidden card p-5 pt-36 bg-festival sm:p-7 sm:pt-44">
+            <CricketArt className="top-0 right-0 h-30 sm:right-4 sm:h-36" />
+            <p className="flex items-center justify-between gap-3 text-white/80">
               {dayText(game.playedOn)}
               <OutcomeBadge outcome={game.outcome} />
             </p>
@@ -54,7 +56,7 @@ export function ResultPage() {
             </p>
           </section>
           <Section title="Match details">
-            <dl className="divide-y divide-line rounded-lg border border-line bg-sheet">
+            <dl className="divide-y divide-line card">
               {facts.map((f) => (
                 <div key={f.label} className="flex justify-between gap-6 px-4 py-3">
                   <dt className="text-soft">{f.label}</dt>
@@ -77,7 +79,7 @@ export function ResultPage() {
               ]}
             />
           )}
-          <ul className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-sheet">
+          <ul className="mt-4 divide-y divide-line overflow-hidden card">
             {meetings.map((g) => (
               <li key={g.key}>
                 <Meeting game={g} current={g === game} />
@@ -98,7 +100,7 @@ function TeamScore({ name, score, overs }: { name: string; score: Score | null; 
       <p className="shrink-0 text-right tabular-nums">
         <b className="text-6xl figure">{score ? `${score.runs}/${score.wickets}` : 'No score'}</b>
         {score && played && (
-          <span className="mt-1 block text-sm text-chalk">
+          <span className="mt-1 block text-sm text-white/80">
             {overs} overs, {decimal(score.runs / played)} an over
           </span>
         )}
