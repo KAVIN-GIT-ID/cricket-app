@@ -19,7 +19,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose?: 
       }}
       className="m-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-white p-5 pb-8 text-ink sm:mb-auto sm:rounded-xl"
     >
-      <h2 className="mb-4 font-board text-2xl">{title}</h2>
+      <h2 className="mb-4 text-2xl font-semibold">{title}</h2>
       {children}
     </dialog>
   )

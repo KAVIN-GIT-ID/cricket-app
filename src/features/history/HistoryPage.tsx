@@ -24,7 +24,22 @@ export function HistoryPage() {
   const count = (f: Filter) => found.filter((g) => groupOf(g.outcome) === f).length
   const shown = found.filter((g) => filter === 'all' || groupOf(g.outcome) === filter)
   return (
-    <PageLayout title="Results">
+    <PageLayout
+      title="Results"
+      tabs={
+        <Tabs
+          label="Show"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: 'all', label: `All ${found.length}` },
+            { value: 'won', label: `Won ${count('won')}` },
+            { value: 'lost', label: `Lost ${count('lost')}` },
+            { value: 'other', label: `Other ${count('other')}` },
+          ]}
+        />
+      }
+    >
       <TextField
         hideLabel
         label="Find an opponent"
@@ -33,17 +48,6 @@ export function HistoryPage() {
         className="mb-3"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-      />
-      <Tabs
-        label="Show"
-        value={filter}
-        onChange={setFilter}
-        options={[
-          { value: 'all', label: `All ${found.length}` },
-          { value: 'won', label: `Won ${count('won')}` },
-          { value: 'lost', label: `Lost ${count('lost')}` },
-          { value: 'other', label: `Other ${count('other')}` },
-        ]}
       />
       {shown.length === 0 && <p className="mb-6 text-soft">No matches found.</p>}
       <ul className="mb-4 divide-y divide-line rounded-lg border border-line bg-white empty:hidden">
@@ -85,7 +89,7 @@ function Row({ game: g, teamName }: { game: Game; teamName: string }) {
 const Line = ({ name, score, strong }: { name: string; score: Score | null; strong?: boolean }) => (
   <p className="flex justify-between gap-4 text-lg">
     <span className={`truncate ${strong ? 'font-semibold' : ''}`}>{name}</span>
-    <span className="shrink-0 font-board text-xl tabular-nums">
+    <span className="shrink-0 text-xl font-semibold tabular-nums">
       {score ? `${score.runs}/${score.wickets}` : 'No score'}
     </span>
   </p>

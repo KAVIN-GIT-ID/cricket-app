@@ -1,12 +1,4 @@
-import {
-  type Innings,
-  battingSide,
-  bowlingSide,
-  oversText,
-  runRate,
-  scoreText,
-  strikeRate,
-} from '../../../shared/scoring'
+import { type Innings, battingSide, oversText, plural, runRate, strikeRate } from '../../../shared/scoring'
 import type { MatchInfo } from '../../../shared/types'
 import { StatsTable } from '../../components/StatsTable'
 import { howOut, nameIn } from './names'
@@ -14,15 +6,22 @@ import { howOut, nameIn } from './names'
 export function Scorecard({ info, innings: i }: { info: MatchInfo; innings: Innings }) {
   const { wd, nb, b, lb } = i.extras
   const waiting = battingSide(info, i).players.filter((p) => !i.batters.some((x) => x.id === p.id))
+  const atCrease = (id: string) => !i.closed && (id === i.striker || id === i.nonStriker)
   return (
     <>
       <StatsTable
-        title="Batting"
+        title="Batters"
         rows={i.batters}
+        marked={(x) => atCrease(x.id)}
         name={(x) => (
           <>
             {nameIn(info, x.id)}
-            <span className="block text-sm font-normal text-soft">{howOut(info, x)}</span>
+            {x.status === 'in' && ' *'}
+            <span
+              className={`mt-0.5 block text-sm font-normal ${x.status === 'in' ? 'text-ink uppercase' : 'text-soft'}`}
+            >
+              {howOut(info, x)}
+            </span>
           </>
         )}
         columns={[
@@ -33,44 +32,43 @@ export function Scorecard({ info, innings: i }: { info: MatchInfo; innings: Inni
           { short: 'SR', full: 'Strike rate', value: (x) => strikeRate(x.runs, x.balls) },
         ]}
       />
-      <p className="flex justify-between border-b border-line py-2">
-        <span>
-          Extras{' '}
-          <span className="text-sm text-soft">
-            wd {wd}, nb {nb}, b {b}, lb {lb}
-          </span>
-        </span>
-        <b>{wd + nb + b + lb}</b>
+      <p className="px-4 py-3">
+        <span className="mr-2 text-soft">Extras</span>
+        <b className="font-semibold">
+          {wd + nb + b + lb} (b {b}, lb {lb}, w {wd}, nb {nb})
+        </b>
       </p>
-      <p className="flex justify-between py-2 text-lg font-semibold">
-        <span>Total</span>
-        <span>{scoreText(i)}</span>
+      <p className="flex flex-wrap justify-between gap-x-4 bg-total px-4 py-3">
+        <span className="text-soft">Total</span>
+        <b className="font-semibold tabular-nums">
+          {i.runs} ({plural(i.wickets, 'wkt')}, {oversText(i.legal)} Ov){' '}
+          <span className="ml-2">CRR {runRate(i.runs, i.legal)}</span>
+        </b>
       </p>
-      <p className="text-sm text-soft">Run rate {runRate(i.runs, i.legal)}</p>
       {waiting.length > 0 && (
-        <p className="mt-2 text-sm text-soft">
-          {i.closed ? 'Did not bat' : 'Yet to bat'}: {waiting.map((p) => p.name).join(', ')}
+        <p className="px-4 py-3">
+          <span className="block text-sm text-soft">{i.closed ? 'Did not bat' : 'Yet to bat'}</span>
+          {waiting.map((p) => p.name).join(', ')}
         </p>
       )}
-      <div className="mt-7">
-        <StatsTable
-          title={`Bowling, ${bowlingSide(info, i).name}`}
-          rows={i.bowlers}
-          name={(w) => nameIn(info, w.id)}
-          columns={[
-            { short: 'O', full: 'Overs', value: (w) => oversText(w.balls) },
-            { short: 'M', full: 'Maidens', value: (w) => w.maidens },
-            { short: 'R', full: 'Runs', value: (w) => w.runs },
-            { short: 'W', full: 'Wickets', value: (w) => w.wickets, strong: true },
-            { short: 'Econ', full: 'Economy', value: (w) => runRate(w.runs, w.balls) },
-          ]}
-        />
-      </div>
+      <StatsTable
+        title="Bowlers"
+        rows={i.bowlers}
+        marked={(w) => !i.closed && w.id === i.bowler}
+        name={(w) => nameIn(info, w.id)}
+        columns={[
+          { short: 'O', full: 'Overs', value: (w) => oversText(w.balls) },
+          { short: 'M', full: 'Maidens', value: (w) => w.maidens },
+          { short: 'R', full: 'Runs', value: (w) => w.runs },
+          { short: 'W', full: 'Wickets', value: (w) => w.wickets, strong: true },
+          { short: 'Econ', full: 'Economy', value: (w) => runRate(w.runs, w.balls) },
+        ]}
+      />
       {i.falls.length > 0 && (
-        <>
-          <h3 className="mt-7 mb-1 text-sm text-soft">Fall of wickets</h3>
-          <p>{i.falls.map((f) => `${f.runs}/${f.wicket} (${nameIn(info, f.id)}, ${oversText(f.legal)})`).join(', ')}</p>
-        </>
+        <p className="px-4 py-3">
+          <span className="block text-sm text-soft">Fall of wickets</span>
+          {i.falls.map((f) => `${f.runs}/${f.wicket} (${nameIn(info, f.id)}, ${oversText(f.legal)})`).join(', ')}
+        </p>
       )}
     </>
   )

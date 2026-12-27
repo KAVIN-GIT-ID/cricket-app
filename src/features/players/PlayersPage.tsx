@@ -22,13 +22,17 @@ export function PlayersPage() {
   const ranked = rank(stats.players, board)
   const unranked = stats.players.filter((p) => !ranked.includes(p))
   return (
-    <PageLayout title="Players">
-      <Tabs
-        label="Skill"
-        options={GROUPS}
-        value={board.group}
-        onChange={(g) => setBoardId(BOARDS.find((b) => b.group === g)!.id)}
-      />
+    <PageLayout
+      title="Players"
+      tabs={
+        <Tabs
+          label="Skill"
+          options={GROUPS}
+          value={board.group}
+          onChange={(g) => setBoardId(BOARDS.find((b) => b.group === g)!.id)}
+        />
+      }
+    >
       {options.length > 1 && (
         <div role="group" aria-label="Rank by" className="mb-4 flex flex-wrap gap-2">
           {options.map((b) => (
@@ -58,7 +62,7 @@ export function PlayersPage() {
                 <span className="block truncate font-semibold">{p.name}</span>
                 <span className="block text-sm text-soft">{board.detail(p.totals)}</span>
               </span>
-              <span className="font-board text-2xl tabular-nums">{board.text(p.totals)}</span>
+              <span className="text-2xl font-semibold tabular-nums">{board.text(p.totals)}</span>
             </Link>
           </li>
         ))}

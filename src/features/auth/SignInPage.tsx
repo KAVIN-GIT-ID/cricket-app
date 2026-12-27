@@ -47,10 +47,10 @@ export function SignInPage({ session }: { session: Session }) {
   const [signIn, { error, isLoading }] = useSignInMutation()
   const [google] = useState(() => (credential: string) => void signIn({ provider: 'google', credential }))
   return (
-    <main className="grid min-h-dvh content-center justify-items-center bg-board p-6 text-white">
+    <main className="grid min-h-dvh content-center justify-items-center p-6 text-white bg-stadium">
       <div className="w-full max-w-sm">
-        <img src="/icon.svg" alt="" className="-ml-3 size-20" />
-        <h1 className="font-board text-5xl leading-none">New Lions</h1>
+        <img src="/icon.svg" alt="" className="mb-4 size-20 rounded-2xl" />
+        <h1 className="text-5xl leading-none font-semibold">New Lions</h1>
         <p className="mt-3 mb-8 text-lg text-chalk">Team stats, results and live scoring for New Lions, Coimbatore.</p>
         {session.codeLogin && <CodeForm busy={isLoading} onSubmit={(code) => signIn({ provider: 'code', code })} />}
         {session.googleClientId && <GoogleButton clientId={session.googleClientId} onCredential={google} />}

@@ -1,3 +1,4 @@
+/** Tabs for the blue header. They scroll sideways when they do not fit. */
 export function Tabs<T extends string>({
   label,
   options,
@@ -10,14 +11,17 @@ export function Tabs<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div role="group" aria-label={label} className="mb-4 flex border-b border-line">
+    <div role="group" aria-label={label} className="flex [scrollbar-width:none] overflow-x-auto px-2">
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           aria-pressed={o.value === value}
-          onClick={() => onChange(o.value)}
-          className="-mb-px min-h-11 min-w-0 flex-1 truncate border-b-3 border-transparent px-2 text-soft aria-pressed:border-ball aria-pressed:font-semibold aria-pressed:text-ink"
+          onClick={(e) => {
+            onChange(o.value)
+            e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest' })
+          }}
+          className="min-h-11 flex-1 border-b-3 border-transparent px-3 whitespace-nowrap text-chalk aria-pressed:border-white aria-pressed:font-semibold aria-pressed:text-white"
         >
           {o.label}
         </button>

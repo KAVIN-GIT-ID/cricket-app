@@ -7,7 +7,7 @@ export const FigureList = ({ items }: { items: { label: string; value: ReactNode
       <div key={i.label} className="flex flex-col-reverse justify-end bg-white p-3">
         {i.note && <dd className="text-sm text-soft">{i.note}</dd>}
         <dt className="text-sm text-soft">{i.label}</dt>
-        <dd className="font-board text-2xl leading-tight tabular-nums">{i.value}</dd>
+        <dd className="text-2xl leading-tight font-semibold tabular-nums">{i.value}</dd>
       </div>
     ))}
   </dl>

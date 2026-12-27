@@ -1,11 +1,13 @@
 import type { ComponentProps } from 'react'
 import { Link } from 'react-router'
+import { BackIcon } from './icons'
 
 const VARIANTS = {
   primary: 'bg-board text-white active:bg-board-2',
   outline: 'border border-line bg-white active:bg-field',
   danger: 'bg-ball text-white',
   ghost: '',
+  onDark: 'border border-white/50 text-white',
   lamp: 'bg-lamp text-ink',
 }
 type Look = { variant?: keyof typeof VARIANTS; block?: boolean; tight?: boolean }
@@ -27,7 +29,7 @@ export const ButtonLink = ({ variant, block, tight, className, ...rest }: Look &
   <Link className={look({ variant, block, tight }, className)} {...rest} />
 )
 export const BackLink = ({ to, label = 'Back' }: { to: string; label?: string }) => (
-  <Link to={to} aria-label={label} className="-ml-2 grid size-11 shrink-0 place-items-center text-2xl">
-    ←
+  <Link to={to} aria-label={label} className="-ml-2 grid size-11 shrink-0 place-items-center">
+    <BackIcon />
   </Link>
 )

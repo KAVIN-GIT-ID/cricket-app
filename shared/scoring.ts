@@ -252,7 +252,8 @@ function playBall(setup: MatchSetup, s: MatchState, i: Innings, ball: Ball) {
   nextPhase(setup, s, i)
 }
 
-function apply(setup: MatchSetup, s: MatchState, e: EventBody) {
+/** Changes `s` in place. Use `replay` unless you need the state between events. */
+export function apply(setup: MatchSetup, s: MatchState, e: EventBody) {
   if (s.phase === 'done') fail('The match is over')
   if (e.type === 'abandon') {
     const i = currentInnings(s)
@@ -314,9 +315,11 @@ function apply(setup: MatchSetup, s: MatchState, e: EventBody) {
   }
 }
 
+export const emptyState = (): MatchState => ({ innings: [], phase: 'start', result: null, target: null })
+
 /** The whole match is always recalculated from its events, so undo is just dropping the last one. */
 export function replay(setup: MatchSetup, events: EventBody[]): MatchState {
-  const s: MatchState = { innings: [], phase: 'start', result: null, target: null }
+  const s = emptyState()
   for (const e of events) apply(setup, s, e)
   return s
 }

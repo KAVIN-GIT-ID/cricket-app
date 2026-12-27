@@ -19,8 +19,8 @@ export default defineConfig({
         description: 'Team stats, results and live scoring',
         display: 'standalone',
         start_url: '/',
-        theme_color: '#12281f',
-        background_color: '#f0f3f0',
+        theme_color: '#33509c',
+        background_color: '#f2f3f5',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

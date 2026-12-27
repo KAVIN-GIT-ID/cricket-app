@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import {
   type Innings,
   type MatchState,
@@ -10,9 +10,11 @@ import {
   replay,
 } from '../../../shared/scoring'
 import type { MatchInfo } from '../../../shared/types'
-import { BackLink, ButtonLink } from '../../components/Button'
+import { AppHeader } from '../../components/AppHeader'
+import { ButtonLink } from '../../components/Button'
 import { ErrorText, PageStatus } from '../../components/feedback'
 import { Scoreboard } from '../live/Scoreboard'
+import { StatusLine } from '../live/StatusLine'
 import { ConflictDialog } from './ConflictDialog'
 import { PlayerPicker } from './PlayerPicker'
 import type { SyncStatus } from './scorer'
@@ -47,17 +49,25 @@ export function ScorePage() {
   const calm = view.status === 'saved' || view.status === 'saving'
   return (
     <>
-      <header className="bg-board text-white">
-        <div className="mx-auto flex min-h-12 max-w-2xl items-center justify-between gap-3 px-4">
-          <BackLink to="/matches" label="Matches" />
-          <span role="status" className={`text-sm ${calm ? 'text-chalk' : 'text-lamp'}`}>
+      <AppHeader
+        title={`${view.info.sides[0].name} vs ${view.info.sides[1].name}`}
+        back="/matches"
+        backLabel="Matches"
+        action={
+          <ButtonLink variant="onDark" tight to={`/m/${id}`}>
+            Scorecard
+          </ButtonLink>
+        }
+      />
+      <StatusLine
+        info={view.info}
+        state={state}
+        aside={
+          <span role="status" className={`shrink-0 text-sm ${calm ? 'text-soft' : 'font-semibold text-ball'}`}>
             {STATUS[view.status]}
           </span>
-          <Link to={`/m/${id}`} className="-mr-2 inline-flex min-h-11 items-center px-2 font-semibold">
-            Scorecard
-          </Link>
-        </div>
-      </header>
+        }
+      />
       <Scoreboard info={view.info} state={state} />
       <main className="mx-auto max-w-2xl px-4 pt-4 pb-8">
         <ErrorText>{error ?? view.message}</ErrorText>

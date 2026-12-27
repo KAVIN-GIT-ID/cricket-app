@@ -12,7 +12,7 @@ export function MatchCard({ match: m, onDelete }: { match: MatchListItem; onDele
         {m.names.map((name, i) => (
           <span key={i} className="flex justify-between gap-4 text-lg">
             <span className="truncate font-semibold">{name}</span>
-            <span className="shrink-0 font-board text-xl tabular-nums">{m.summary.scores[i]}</span>
+            <span className="shrink-0 text-xl font-semibold tabular-nums">{m.summary.scores[i]}</span>
           </span>
         ))}
         <span className="mt-1 block text-soft">

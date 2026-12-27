@@ -23,7 +23,7 @@ export const MemberLayout = () => (
             key={t.to}
             to={t.to}
             end={t.to === '/'}
-            className="-mt-px grid min-h-14 flex-1 place-items-center border-t-3 border-transparent text-soft aria-[current=page]:border-ball aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            className="-mt-px grid min-h-14 flex-1 place-items-center border-t-3 border-transparent text-soft aria-[current=page]:border-board aria-[current=page]:font-semibold aria-[current=page]:text-board"
           >
             {t.label}
           </NavLink>

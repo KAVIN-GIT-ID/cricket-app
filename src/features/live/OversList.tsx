@@ -6,7 +6,7 @@ import { nameIn } from './names'
 export function OversList({ info, innings }: { info: MatchInfo; innings: Innings }) {
   const overs = innings.overs.map((o, n) => ({ ...o, number: n + 1 })).toReversed()
   return (
-    <ol className="divide-y divide-line">
+    <ol className="divide-y divide-line px-4">
       {overs.map((o) => (
         <li key={o.number} className="py-3">
           <p className="mb-2 flex justify-between">

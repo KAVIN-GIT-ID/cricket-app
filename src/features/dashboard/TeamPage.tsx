@@ -39,12 +39,12 @@ export function TeamPage() {
   const { overall, scored, conceded, toss } = stats
   return (
     <>
-      <header className="bg-board px-4 pt-6 pb-5 text-white">
+      <header className="px-4 pt-6 pb-5 text-white bg-stadium">
         <div className="mx-auto max-w-2xl">
-          <h1 className="font-board text-4xl">{data.team.name}</h1>
+          <h1 className="text-4xl font-semibold">{data.team.name}</h1>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <p>
-              <span className="font-board text-6xl leading-none tabular-nums">{percent(winRate(overall))}</span>
+              <span className="text-6xl leading-none font-semibold tabular-nums">{percent(winRate(overall))}</span>
               <span className="mt-1 block text-chalk">
                 won: {overall.won} of {overall.played} matches{overall.tied ? `, ${overall.tied} tied` : ''}
               </span>
@@ -74,7 +74,7 @@ export function TeamPage() {
                   {best && (
                     <Link to={`/players/${best.id}`} className="block h-full p-3 active:bg-field">
                       <span className="block text-sm text-soft">{title}</span>
-                      <span className="font-board text-3xl tabular-nums">{board.text(best.totals)}</span>
+                      <span className="text-3xl font-semibold tabular-nums">{board.text(best.totals)}</span>
                       <span className="block font-semibold">{best.name}</span>
                     </Link>
                   )}
@@ -118,7 +118,7 @@ export function TeamPage() {
                     <b>{p.names[0]}</b> {p.runs[0]}, <b>{p.names[1]}</b> {p.runs[1]}
                   </span>
                   <span className="shrink-0 text-right">
-                    <b className="font-board text-xl tabular-nums">{p.total}</b>{' '}
+                    <b className="text-xl font-semibold tabular-nums">{p.total}</b>{' '}
                     <span className="text-sm text-soft">({p.balls} balls)</span>
                   </span>
                 </li>
@@ -155,16 +155,18 @@ function Opponents({ list }: { list: Dashboard['opponents'] }) {
   const [all, setAll] = useState(false)
   return (
     <Section title="Against each team" note={`${list.length} opponents`}>
-      <StatsTable
-        title="Opponent"
-        rows={(all ? list : list.slice(0, 8)).map((o) => ({ ...o, id: o.name }))}
-        name={(o) => o.name}
-        columns={[
-          { short: 'P', full: 'Played', value: (o) => o.played },
-          { short: 'W', full: 'Won', value: (o) => o.won, strong: true },
-          { short: 'L', full: 'Lost', value: (o) => o.lost },
-        ]}
-      />
+      <div className="overflow-hidden rounded-lg border border-line">
+        <StatsTable
+          title="Opponent"
+          rows={(all ? list : list.slice(0, 8)).map((o) => ({ ...o, id: o.name }))}
+          name={(o) => o.name}
+          columns={[
+            { short: 'P', full: 'Played', value: (o) => o.played },
+            { short: 'W', full: 'Won', value: (o) => o.won, strong: true },
+            { short: 'L', full: 'Lost', value: (o) => o.lost },
+          ]}
+        />
+      </div>
       {list.length > 8 && (
         <Button variant="outline" className="mt-3 w-full" onClick={() => setAll(!all)}>
           {all ? 'Show fewer' : `Show all ${list.length}`}
