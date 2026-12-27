@@ -1,0 +1,64 @@
+export type Player = { id: string; name: string }
+export type Side = { id: string; name: string; players: Player[] }
+
+export type MatchSetup = {
+  overs: number
+  freeHit: boolean
+  /** Index into `sides` of the team batting first. */
+  battingFirst: 0 | 1
+  sides: [Side, Side]
+}
+
+export const WICKETS = ['bowled', 'caught', 'lbw', 'runout', 'stumped', 'hitwicket', 'obstructing'] as const
+export type WicketKind = (typeof WICKETS)[number]
+
+export type Wicket = { kind: WicketKind; out: string; fielder?: string }
+
+export type Ball = {
+  type: 'ball'
+  delivery: 'legal' | 'wd' | 'nb'
+  /** Runs off the bat. */
+  bat: number
+  /** Runs taken on a wide, on top of the one-run penalty. */
+  wd: number
+  b: number
+  lb: number
+  wicket?: Wicket
+}
+
+export type EventBody =
+  | { type: 'start'; striker: string; nonStriker: string; bowler: string }
+  | Ball
+  | { type: 'batter'; id: string }
+  | { type: 'bowler'; id: string }
+  | { type: 'swap' }
+  | { type: 'retire'; id: string }
+  | { type: 'endInnings' }
+  | { type: 'abandon' }
+
+/** `eid` is made on the scorer's device, so retries can be recognised. */
+export type MatchEvent = EventBody & { eid: string }
+
+export type Head = { count: number; last: string | null }
+
+export type MatchInfo = MatchSetup & { id: string; createdAt: number }
+
+export type MatchSummary = {
+  status: 'upcoming' | 'live' | 'done'
+  /** Score per side, in `sides` order. Empty when that side has not batted. */
+  scores: [string, string]
+  text: string
+}
+
+export type SyncRequest = {
+  /** What the device believes the server holds. */
+  expected: Head
+  /** Keep this many server events, then append `events`. */
+  from: number
+  events: MatchEvent[]
+}
+
+export type LiveMessage =
+  | { type: 'sync'; from: number; prev: string | null; events: MatchEvent[] }
+  | ({ type: 'head' } & Head)
+  | { type: 'deleted' }

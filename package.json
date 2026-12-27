@@ -1,0 +1,51 @@
+{
+  "name": "cricket-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "vitest run",
+    "types": "wrangler types",
+    "db:generate": "drizzle-kit generate",
+    "db:local": "wrangler d1 migrations apply cricket-db --local",
+    "db:remote": "wrangler d1 migrations apply cricket-db --remote",
+    "deploy": "npm run build && wrangler deploy",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@reduxjs/toolkit": "^2.17.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.6",
+    "idb-keyval": "^6.3.0",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "drizzle-kit": "^0.31.11",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

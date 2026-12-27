@@ -1,0 +1,26 @@
+import type { ComponentProps } from 'react'
+import { Link } from 'react-router'
+
+const VARIANTS = {
+  primary: 'bg-board text-white active:bg-board-2',
+  outline: 'border border-line bg-white active:bg-field',
+  danger: 'bg-ball text-white',
+  ghost: '',
+  lamp: 'bg-lamp text-ink',
+}
+type Look = { variant?: keyof typeof VARIANTS; block?: boolean }
+
+const look = ({ variant = 'primary', block }: Look, className = '') =>
+  `inline-flex min-h-12 items-center justify-center rounded-md px-4 font-semibold disabled:opacity-45 ${VARIANTS[variant]} ${block ? 'w-full text-lg' : ''} ${className}`
+
+export const Button = ({ variant, block, className, type = 'button', ...rest }: Look & ComponentProps<'button'>) => (
+  <button type={type} className={look({ variant, block }, className)} {...rest} />
+)
+export const ButtonLink = ({ variant, block, className, ...rest }: Look & ComponentProps<typeof Link>) => (
+  <Link className={look({ variant, block }, className)} {...rest} />
+)
+export const BackLink = ({ to, label = 'Back' }: { to: string; label?: string }) => (
+  <Link to={to} aria-label={label} className="-ml-2 grid size-11 shrink-0 place-items-center text-2xl">
+    ←
+  </Link>
+)

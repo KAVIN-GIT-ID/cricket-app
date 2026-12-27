@@ -1,0 +1,2 @@
+# Copy to .dev.vars. Turns on a test login that only works on localhost.
+DEV_LOGIN=1

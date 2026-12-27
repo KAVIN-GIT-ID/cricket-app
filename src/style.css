@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+
+/* Colours of a hand-worked ground scoreboard: painted green boards, black tin plates, white numerals. */
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-board: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-field: #f0f3f0;
+  --color-ink: #14211b;
+  --color-soft: #51615a;
+  --color-line: #d2dad4;
+  --color-board: #12281f;
+  --color-board-2: #1d3a2e;
+  --color-chalk: #b9cbc1;
+  --color-plate: #070c0a;
+  --color-ball: #b8291f;
+  --color-lamp: #f4c430;
+}
+
+@layer base {
+  body {
+    @apply bg-field font-sans text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lamp);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+  dialog::backdrop {
+    background: rgb(7 12 10 / 0.6);
+  }
+}
