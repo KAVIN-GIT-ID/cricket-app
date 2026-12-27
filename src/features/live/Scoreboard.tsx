@@ -68,7 +68,7 @@ export function Scoreboard({ info, state }: { info: MatchInfo; state: MatchState
         <div className="mt-2 flex items-start gap-4 sm:gap-6">
           <Plates value={i.runs} label="runs" />
           <Plates value={i.wickets} label="wickets" />
-          <Plates value={oversText(i.legal)} label={`of ${info.overs} overs`} />
+          <Plates value={oversText(i.legal)} label={`of ${plural(info.overs, 'over')}`} />
         </div>
         <p className="mt-3 text-lg font-semibold" aria-live="polite">
           {state.result ??

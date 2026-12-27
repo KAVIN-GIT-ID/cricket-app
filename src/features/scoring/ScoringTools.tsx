@@ -34,20 +34,15 @@ export function ScoringTools({
   return (
     <>
       <div className="mt-4 grid grid-cols-3 gap-2">
-        <Button variant="outline" className="px-2" disabled={!canUndo} onClick={undo}>
+        <Button variant="outline" tight disabled={!canUndo} onClick={undo}>
           Undo
         </Button>
-        <Button
-          variant="outline"
-          className="px-2"
-          disabled={!i?.striker || !i.nonStriker}
-          onClick={() => add({ type: 'swap' })}
-        >
+        <Button variant="outline" tight disabled={!i?.striker || !i.nonStriker} onClick={() => add({ type: 'swap' })}>
           Swap strike
         </Button>
         <Button
           variant="outline"
-          className="px-2"
+          tight
           onClick={() => {
             setShared('')
             setOpen('menu')

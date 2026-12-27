@@ -1,3 +1,5 @@
+import type { StatsSnapshot } from './stats'
+
 export type Player = { id: string; name: string }
 export type Side = { id: string; name: string; players: Player[] }
 
@@ -6,6 +8,7 @@ export type MatchSetup = {
   freeHit: boolean
   /** Index into `sides` of the team batting first. */
   battingFirst: 0 | 1
+  tossWonBy?: 0 | 1
   sides: [Side, Side]
 }
 
@@ -60,9 +63,11 @@ export type PastMatch = {
   finished: boolean
   sides: [{ name: string; score: string }, { name: string; score: string }]
   result: string
+  /** Only needed when the result does not make it clear. */
+  battedFirst?: boolean
 }
 
-export type ImportFile = { source: string; team: { name: string; players: { name: string }[] }; matches: PastMatch[] }
+export type ImportFile = { source: string; team: { name: string; players: { name: string }[] }; matches: PastMatch[]; stats?: StatsSnapshot }
 
 export type SyncRequest = {
   /** What the device believes the server holds. */

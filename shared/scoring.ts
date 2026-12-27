@@ -22,6 +22,8 @@ export type Bowler = {
   maidens: number
   wides: number
   noBalls: number
+  /** Legal balls with nothing charged to the bowler. */
+  dots: number
 }
 
 export type OverLog = { bowler: string; balls: string[]; runs: number; legal: number; conceded: number }
@@ -134,7 +136,7 @@ function bringIn(i: Innings, id: string) {
 function setBowler(i: Innings, id: string) {
   i.bowler = id
   if (!i.bowlers.some((b) => b.id === id))
-    i.bowlers.push({ id, balls: 0, runs: 0, wickets: 0, maidens: 0, wides: 0, noBalls: 0 })
+    i.bowlers.push({ id, balls: 0, runs: 0, wickets: 0, maidens: 0, wides: 0, noBalls: 0, dots: 0 })
   i.overs.push({ bowler: id, balls: [], runs: 0, legal: 0, conceded: 0 })
 }
 
@@ -219,6 +221,7 @@ function playBall(setup: MatchSetup, s: MatchState, i: Innings, ball: Ball) {
   if (legal) {
     i.legal++
     bowler.balls++
+    if (conceded === 0) bowler.dots++
     over.legal++
   }
 

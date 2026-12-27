@@ -28,10 +28,10 @@ export function MatchListPage() {
       title="Your matches"
       action={
         <nav className="-mr-3 flex">
-          <ButtonLink to="/history" variant="ghost" className="px-3">
+          <ButtonLink to="/history" variant="ghost" tight>
             Results
           </ButtonLink>
-          <ButtonLink to="/teams" variant="ghost" className="px-3">
+          <ButtonLink to="/teams" variant="ghost" tight>
             Teams
           </ButtonLink>
         </nav>

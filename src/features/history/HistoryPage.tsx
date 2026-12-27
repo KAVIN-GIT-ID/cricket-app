@@ -32,7 +32,7 @@ export function HistoryPage() {
               { value: 'all', label: `All ${rows.length}` },
               { value: 'won', label: `Won ${count('won')}` },
               { value: 'lost', label: `Lost ${count('lost')}` },
-              { value: 'none', label: `No result ${count('none')}` },
+              { value: 'none', label: `Other ${count('none')}` },
             ]}
           />
           <ul className="mb-8 divide-y divide-line rounded-lg border border-line bg-white">
