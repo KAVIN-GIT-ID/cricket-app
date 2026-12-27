@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { type App, codeSubject, signIn, signOut, verifyGoogle } from '../lib/auth'
+import { type App, codeSubject, forgetUser, requireUser, signIn, signOut, verifyGoogle } from '../lib/auth'
 import { bad, text } from '../lib/input'
 
 export const authRoutes = new Hono<App>()
@@ -16,11 +16,17 @@ authRoutes.post('/google', async (c) => {
   const google = await verifyGoogle(credential, c.env.GOOGLE_CLIENT_ID).catch(() => null)
   if (!google) return c.json({ error: 'Google sign-in failed. Please try again.' }, 401)
   const user = await signIn(c, google.sub, google.name, google.email)
-  return user ? c.json(user) : c.json({ error: 'This Google account is not on the team list.' }, 403)
+  return user ? c.json(user) : c.json({ error: 'This Google account cannot be used here.' }, 403)
 })
 authRoutes.post('/dev', async (c) => {
   const user = await signIn(c, 'dev', 'Test Scorer')
   return user ? c.json(user) : c.notFound()
+})
+authRoutes.post('/forget', requireUser, async (c) => {
+  const user = c.get('user')
+  if (!user.google) return bad('Team codes are shared, so there are no personal details to delete')
+  await forgetUser(c, user.id)
+  return c.json({ ok: true })
 })
 authRoutes.post('/logout', async (c) => {
   await signOut(c)

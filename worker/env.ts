@@ -8,6 +8,6 @@ export type Env = {
   /** Secrets. Changing a code signs out everyone who used the old one. */
   TEAM_CODE?: string
   SCORER_CODE?: string
-  /** Google accounts that may score, separated by commas. */
+  /** Google accounts that can score, separated by commas. Every other Google account can only view. */
   ALLOWED_EMAILS?: string
 }

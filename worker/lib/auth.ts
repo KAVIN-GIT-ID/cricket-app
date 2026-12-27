@@ -8,7 +8,7 @@ import { sessions, users } from '../schema'
 
 /** Viewers see everything. Scorers can also change teams, matches and scores. */
 export type Role = 'viewer' | 'scorer'
-export type User = { id: string; name: string; role: Role }
+export type User = { id: string; name: string; role: Role; google: boolean }
 export type App = { Bindings: Env; Variables: { user: User } }
 
 const COOKIE = 'sid'
@@ -21,19 +21,23 @@ const hash = async (value: string) =>
 
 export const codeSubject = async (code: string) => `code:${await hash(code.toLowerCase().replace(/[^a-z0-9]/g, ''))}`
 
+const listed = (list = '', email: string) =>
+  list
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .includes(email.toLowerCase())
+
 /** Asked on every request, so changing a code or removing an email takes effect at once. */
 async function roleOf(c: Context<App>, subject: string, email: string): Promise<Role | null> {
-  const { SCORER_CODE, TEAM_CODE, ALLOWED_EMAILS = '' } = c.env
+  const { SCORER_CODE, TEAM_CODE, ALLOWED_EMAILS } = c.env
   if (subject === 'dev') return devLoginAllowed(c) ? 'scorer' : null
   if (subject.startsWith('code:')) {
     if (SCORER_CODE && subject === (await codeSubject(SCORER_CODE))) return 'scorer'
     if (TEAM_CODE && subject === (await codeSubject(TEAM_CODE))) return 'viewer'
     return null
   }
-  const allowed = ALLOWED_EMAILS.toLowerCase()
-    .split(/[\s,]+/)
-    .filter(Boolean)
-  return allowed.includes(email.toLowerCase()) ? 'scorer' : null
+  if (!email) return null
+  return listed(ALLOWED_EMAILS, email) ? 'scorer' : 'viewer'
 }
 
 export async function currentUser(c: Context<App>): Promise<User | null> {
@@ -46,7 +50,7 @@ export async function currentUser(c: Context<App>): Promise<User | null> {
     .where(and(eq(sessions.id, await hash(token)), gt(sessions.expiresAt, Date.now())))
     .get()
   const role = row && (await roleOf(c, row.subject, row.email))
-  return role ? { id: row.id, name: row.name, role } : null
+  return role ? { id: row.id, name: row.name, role, google: !!row.email } : null
 }
 
 export const requireUser: MiddlewareHandler<App> = async (c, next) => {
@@ -82,7 +86,7 @@ export async function signIn(c: Context<App>, subject: string, name: string, ema
     db.insert(sessions).values({ id: await hash(token), userId: user.id, expiresAt: now + DAYS * 86_400_000 }),
   ])
   setCookie(c, COOKIE, token, { httpOnly: true, secure: true, sameSite: 'Lax', path: '/', maxAge: DAYS * 86_400 })
-  return { ...user, role }
+  return { ...user, role, google: !!email }
 }
 
 export async function signOut(c: Context<App>) {
@@ -91,6 +95,19 @@ export async function signOut(c: Context<App>) {
     await drizzle(c.env.DB)
       .delete(sessions)
       .where(eq(sessions.id, await hash(token)))
+  deleteCookie(c, COOKIE, { path: '/', secure: true })
+}
+
+/** Removes the person but keeps an empty row, because teams and matches they made belong to the whole team. */
+export async function forgetUser(c: Context<App>, id: string) {
+  const db = drizzle(c.env.DB)
+  await db.batch([
+    db.delete(sessions).where(eq(sessions.userId, id)),
+    db
+      .update(users)
+      .set({ subject: `removed:${crypto.randomUUID()}`, email: '', name: 'Removed user' })
+      .where(eq(users.id, id)),
+  ])
   deleteCookie(c, COOKIE, { path: '/', secure: true })
 }
 

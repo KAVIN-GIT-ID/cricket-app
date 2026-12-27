@@ -42,6 +42,7 @@ npm run dev
 | No sign-in                     | One live scorecard, only with its link              |
 | `TEAM_CODE`                    | View all stats, results and matches                 |
 | `SCORER_CODE`                  | Everything above, plus scoring, teams and importing |
+| Any Google account             | Same as the team code                               |
 | Google, if in `ALLOWED_EMAILS` | Same as the scorer code                             |
 
 Changing a code signs out everyone who used the old one.
@@ -53,4 +54,15 @@ Changing a code signs out everyone who used the old one.
 3. Run `npm run deploy`, then `npx wrangler secret put TEAM_CODE` and `npx wrangler secret put SCORER_CODE`. Use long random codes.
 4. Sign in with the scorer code and import the team file from the Results page.
 
-Google sign-in is optional: create an OAuth client ID for the site address, set `GOOGLE_CLIENT_ID` in `wrangler.jsonc`, and add the `ALLOWED_EMAILS` secret.
+Google sign-in uses `GOOGLE_CLIENT_ID` in `wrangler.jsonc`. The site address must be listed under Authorised JavaScript origins in Google Cloud. Anyone can sign in to view. The `ALLOWED_EMAILS` secret lists who can score.
+
+## Android app
+
+`android/` is a small wrapper that opens the live site full screen (a Trusted Web Activity), so website updates need no new Play release.
+
+- **Build:** run `./gradlew bundleRelease` in `android/`. The upload is `app/build/outputs/bundle/release/app-release.aab`.
+- **New Play release:** raise `versionCode` in `android/app/build.gradle.kts` first.
+- **Upload key:** kept outside git in `data/play/keys`. Back it up.
+- **Site link:** `public/.well-known/assetlinks.json` must list the upload key and Google's Play signing key, or the app shows an address bar.
+
+`old-address/` forwards the app's first web address to the current one.

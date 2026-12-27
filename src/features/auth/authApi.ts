@@ -15,8 +15,9 @@ export const authApi = baseApi.injectEndpoints({
       query: ({ provider, ...body }) => ({ url: `/auth/${provider}`, method: 'POST', body }),
       invalidatesTags: ['Session', 'Teams', 'Matches', 'Dashboard'],
     }),
-    signOut: b.mutation<unknown, void>({
-      query: () => ({ url: '/auth/logout', method: 'POST', body: {} }),
+    /** `forget` also deletes the name and email that came from Google. */
+    signOut: b.mutation<unknown, { forget?: boolean }>({
+      query: ({ forget }) => ({ url: forget ? '/auth/forget' : '/auth/logout', method: 'POST', body: {} }),
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
         await queryFulfilled
           .catch(() => null)

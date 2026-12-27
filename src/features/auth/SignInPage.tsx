@@ -39,7 +39,7 @@ function GoogleButton({ clientId, onCredential }: { clientId: string; onCredenti
   return failed ? (
     <ErrorText>Could not load Google sign-in. Check your internet and reload.</ErrorText>
   ) : (
-    <div ref={box} className="min-h-11" />
+    <div ref={box} className="mt-4 min-h-11" />
   )
 }
 

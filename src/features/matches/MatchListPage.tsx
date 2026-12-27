@@ -18,6 +18,8 @@ export function MatchListPage() {
   const [remove, removal] = useDeleteMatchMutation()
   const [removing, setRemoving] = useState<MatchListItem | null>(null)
 
+  const [forgetting, setForgetting] = useState(false)
+
   const expired = !!error && 'status' in error && error.status === 401
   const { refetch } = session
   useEffect(() => {
@@ -48,10 +50,29 @@ export function MatchListPage() {
       </ul>
       <p className="mt-10 text-sm text-soft">
         Signed in as {session.data?.user?.name} ({scorer ? 'can score' : 'view only'}).{' '}
-        <button className="min-h-11 px-1 font-semibold text-ink underline" onClick={() => signOut()}>
+        <button className="min-h-11 px-1 font-semibold text-ink underline" onClick={() => signOut({})}>
           Sign out
         </button>
+        {session.data?.user?.google && (
+          <button className="min-h-11 px-1 font-semibold text-ink underline" onClick={() => setForgetting(true)}>
+            Delete my sign-in details
+          </button>
+        )}
       </p>
+      {forgetting && (
+        <ConfirmDialog
+          title="Delete your sign-in details?"
+          confirm="Delete details"
+          cancel="Keep them"
+          onClose={() => setForgetting(false)}
+          onConfirm={() => {
+            void signOut({ forget: true })
+            setForgetting(false)
+          }}
+        >
+          Your Google name and email will be removed and you will be signed out. Team scores and player records stay.
+        </ConfirmDialog>
+      )}
       {removing && (
         <ConfirmDialog
           title="Delete this match?"
