@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.newlions.cricket",
+      "sha256_cert_fingerprints": [
+        "68:35:3B:06:7F:93:8D:3D:14:B9:1D:B1:1E:A5:AE:C5:F5:26:1B:D6:4C:CE:CF:C5:95:7B:CA:1D:5E:1C:2E:EE"
+      ]
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  // Forwards the app's first address to the current one.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cricket-app",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+}

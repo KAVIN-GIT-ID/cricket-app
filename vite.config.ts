@@ -28,9 +28,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}', '**/barlow*-latin-[0-9]*.woff2'],
+        globPatterns: ['**/*.{js,css,html,svg,png}', '**/outfit*-latin-[0-9]*.woff2'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/privacy/, /^\/\.well-known\//],
       },
     }),
   ],

@@ -10,3 +10,13 @@ dist
 
 # Imported player and match data stays off GitHub
 data
+
+# Android build output and signing keys
+android/.gradle
+android/**/build
+android/local.properties
+android/.kotlin
+*.jks
+*.keystore
+*.aab
+*.apk
